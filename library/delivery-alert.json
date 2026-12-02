@@ -1,0 +1,25 @@
+{
+  "schema": "routineforge/v1",
+  "id": "delivery-alert",
+  "name": "Package delivery",
+  "description": "A notification containing 'delivered' from any app triggers a spoken heads-up.",
+  "enabled": true,
+  "tags": [
+    "notifications",
+    "home"
+  ],
+  "triggers": [
+    {
+      "type": "notification",
+      "package": "",
+      "text_contains": "delivered"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "speak",
+      "text": "Heads up, a package was delivered."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "routineforge/v1",
+  "id": "campus-arrival",
+  "name": "Arrive on campus",
+  "description": "Joining eduroam on a weekday sets the phone to vibrate and logs your arrival.",
+  "enabled": true,
+  "tags": [
+    "school",
+    "location"
+  ],
+  "triggers": [
+    {
+      "type": "wifi",
+      "ssid": "eduroam",
+      "state": "connected"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "day_of_week",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "ringer_mode",
+      "mode": "vibrate"
+    },
+    {
+      "type": "log",
+      "message": "Arrived on campus at {time}"
+    }
+  ]
+}

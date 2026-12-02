@@ -1,0 +1,32 @@
+{
+  "schema": "routineforge/v1",
+  "id": "restore-after-boot",
+  "name": "Restore after restart",
+  "description": "After a reboot, reapplies normal ringer and brightness, then confirms RoutineForge is running.",
+  "enabled": true,
+  "tags": [
+    "system"
+  ],
+  "triggers": [
+    {
+      "type": "boot"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "ringer_mode",
+      "mode": "normal"
+    },
+    {
+      "type": "brightness",
+      "mode": "auto",
+      "percent": 50
+    },
+    {
+      "type": "notify",
+      "title": "RoutineForge",
+      "text": "Running again after restart."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "routineforge/v1",
+  "id": "morning-unplug",
+  "name": "Good morning on unplug",
+  "description": "Unplugging between 06:00 and 10:00 turns DND off, restores volume and reads out the time and battery.",
+  "enabled": true,
+  "tags": [
+    "morning",
+    "charging"
+  ],
+  "triggers": [
+    {
+      "type": "charger",
+      "state": "disconnected"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "time_window",
+      "start": "06:00",
+      "end": "10:00"
+    }
+  ],
+  "actions": [
+    {
+      "type": "dnd",
+      "mode": "off"
+    },
+    {
+      "type": "volume",
+      "stream": "ring",
+      "percent": 70
+    },
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 50
+    },
+    {
+      "type": "brightness",
+      "mode": "auto",
+      "percent": 50
+    },
+    {
+      "type": "speak",
+      "text": "Good morning. It is {time} and your battery is at {battery} percent."
+    }
+  ]
+}

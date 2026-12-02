@@ -1,0 +1,1593 @@
+{
+  "schema": "routineforge/bundle-v1",
+  "name": "RoutineForge starter library",
+  "automations": [
+    {
+      "schema": "routineforge/v1",
+      "id": "bedtime-wind-down",
+      "name": "Bedtime wind-down",
+      "description": "At 23:00 on school nights, dims the screen, turns on DND (alarms only) and reminds you to plug in.",
+      "enabled": true,
+      "tags": [
+        "sleep"
+      ],
+      "triggers": [
+        {
+          "type": "time",
+          "at": "23:00",
+          "days": [
+            "sun",
+            "mon",
+            "tue",
+            "wed",
+            "thu"
+          ]
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "brightness",
+          "mode": "manual",
+          "percent": 15
+        },
+        {
+          "type": "dnd",
+          "mode": "alarms"
+        },
+        {
+          "type": "notify",
+          "title": "Wind down",
+          "text": "Phone on the charger, alarm is set for tomorrow."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "plugged-in-at-night",
+      "name": "Plugged in at night = sleep mode",
+      "description": "Plugging in between 22:00 and 03:00 silences notifications and sets media volume to zero.",
+      "enabled": true,
+      "tags": [
+        "sleep",
+        "charging"
+      ],
+      "triggers": [
+        {
+          "type": "charger",
+          "state": "connected"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "time_window",
+          "start": "22:00",
+          "end": "03:00"
+        }
+      ],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "alarms"
+        },
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 0
+        },
+        {
+          "type": "brightness",
+          "mode": "manual",
+          "percent": 5
+        },
+        {
+          "type": "log",
+          "message": "Sleep mode on at {time}"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "morning-unplug",
+      "name": "Good morning on unplug",
+      "description": "Unplugging between 06:00 and 10:00 turns DND off, restores volume and reads out the time and battery.",
+      "enabled": true,
+      "tags": [
+        "morning",
+        "charging"
+      ],
+      "triggers": [
+        {
+          "type": "charger",
+          "state": "disconnected"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "time_window",
+          "start": "06:00",
+          "end": "10:00"
+        }
+      ],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "off"
+        },
+        {
+          "type": "volume",
+          "stream": "ring",
+          "percent": 70
+        },
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 50
+        },
+        {
+          "type": "brightness",
+          "mode": "auto",
+          "percent": 50
+        },
+        {
+          "type": "speak",
+          "text": "Good morning. It is {time} and your battery is at {battery} percent."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "weekday-alarm-backup",
+      "name": "Weekday backup alarm",
+      "description": "Every weekday at 21:30 sets a 07:45 backup alarm in Samsung Clock (tap the notification to confirm).",
+      "enabled": true,
+      "tags": [
+        "sleep",
+        "school"
+      ],
+      "triggers": [
+        {
+          "type": "time",
+          "at": "21:30",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ]
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "set_alarm",
+          "hour": 7,
+          "minute": 45,
+          "label": "Backup alarm"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "sunday-reset",
+      "name": "Sunday night reset",
+      "description": "Sunday 20:00 reminder to plan the week, charge earbuds and check Brightspace.",
+      "enabled": true,
+      "tags": [
+        "school",
+        "planning"
+      ],
+      "triggers": [
+        {
+          "type": "time",
+          "at": "20:00",
+          "days": [
+            "sun"
+          ]
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "notify",
+          "title": "Sunday reset",
+          "text": "Plan the week, charge earbuds, check Brightspace for due dates."
+        },
+        {
+          "type": "vibrate",
+          "pattern": "double"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "no-doomscroll",
+      "name": "Late-night screen nudge",
+      "description": "If the screen turns on after midnight, nudges you to go to sleep.",
+      "enabled": true,
+      "tags": [
+        "sleep",
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "screen",
+          "state": "on"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "time_window",
+          "start": "00:00",
+          "end": "05:00"
+        }
+      ],
+      "actions": [
+        {
+          "type": "vibrate",
+          "pattern": "short"
+        },
+        {
+          "type": "notify",
+          "title": "It's {time}",
+          "text": "Tomorrow-you would like some sleep."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "campus-arrival",
+      "name": "Arrive on campus",
+      "description": "Joining eduroam on a weekday sets the phone to vibrate and logs your arrival.",
+      "enabled": true,
+      "tags": [
+        "school",
+        "location"
+      ],
+      "triggers": [
+        {
+          "type": "wifi",
+          "ssid": "eduroam",
+          "state": "connected"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "day_of_week",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "ringer_mode",
+          "mode": "vibrate"
+        },
+        {
+          "type": "log",
+          "message": "Arrived on campus at {time}"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "campus-leave",
+      "name": "Leave campus",
+      "description": "Leaving eduroam restores the normal ringer.",
+      "enabled": true,
+      "tags": [
+        "school",
+        "location"
+      ],
+      "triggers": [
+        {
+          "type": "wifi",
+          "ssid": "eduroam",
+          "state": "disconnected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "ringer_mode",
+          "mode": "normal"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "lecture-mode",
+      "name": "Lecture mode (tile 1)",
+      "description": "Quick-settings tile 1: vibrate, DND priority only, and a 50-minute timer.",
+      "enabled": true,
+      "tags": [
+        "school",
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "tile",
+          "slot": 1
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "ringer_mode",
+          "mode": "vibrate"
+        },
+        {
+          "type": "dnd",
+          "mode": "priority"
+        },
+        {
+          "type": "set_timer",
+          "seconds": 3000,
+          "label": "Lecture"
+        },
+        {
+          "type": "notify",
+          "title": "Lecture mode",
+          "text": "DND on for 50 minutes."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "lecture-mode-off",
+      "name": "Lecture mode off (tile 2)",
+      "description": "Quick-settings tile 2: ends lecture mode.",
+      "enabled": true,
+      "tags": [
+        "school",
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "tile",
+          "slot": 2
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "off"
+        },
+        {
+          "type": "ringer_mode",
+          "mode": "normal"
+        },
+        {
+          "type": "notify",
+          "title": "Lecture mode off",
+          "text": "Ringer back to normal."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "pomodoro",
+      "name": "Pomodoro 25/5",
+      "description": "Manual: 25 minutes of DND, then a buzz and a 5-minute break timer.",
+      "enabled": true,
+      "tags": [
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Pomodoro"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "priority"
+        },
+        {
+          "type": "notify",
+          "title": "Focus",
+          "text": "25 minutes. Phone down."
+        },
+        {
+          "type": "set_timer",
+          "seconds": 1500,
+          "label": "Focus block"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "study-session",
+      "name": "Study session",
+      "description": "Manual: DND priority, media at 30% for lo-fi, opens Spotify.",
+      "enabled": true,
+      "tags": [
+        "focus",
+        "music"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Study session"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "priority"
+        },
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 30
+        },
+        {
+          "type": "open_app",
+          "package": "com.spotify.music"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "assignment-check",
+      "name": "Weekday assignment check",
+      "description": "Weekdays at 17:00, reminds you to check Brightspace and Notes for what is due.",
+      "enabled": true,
+      "tags": [
+        "school"
+      ],
+      "triggers": [
+        {
+          "type": "time",
+          "at": "17:00",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ]
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "notify",
+          "title": "Due soon?",
+          "text": "Check Brightspace and your Samsung Notes to-do list."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "exam-morning",
+      "name": "Exam morning",
+      "description": "Manual: sets two alarms, max alarm volume and a calm reminder.",
+      "enabled": true,
+      "tags": [
+        "school"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Exam morning"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "volume",
+          "stream": "alarm",
+          "percent": 100
+        },
+        {
+          "type": "set_alarm",
+          "hour": 6,
+          "minute": 45,
+          "label": "Exam: wake up"
+        },
+        {
+          "type": "set_alarm",
+          "hour": 7,
+          "minute": 0,
+          "label": "Exam: leave in 30"
+        },
+        {
+          "type": "speak",
+          "text": "Good luck today. You prepared for this."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "brightspace-alert",
+      "name": "Brightspace announcement buzz",
+      "description": "When the Brightspace Pulse app posts a notification, vibrates twice so it is not missed.",
+      "enabled": true,
+      "tags": [
+        "school",
+        "notifications"
+      ],
+      "triggers": [
+        {
+          "type": "notification",
+          "package": "com.d2l.brightspace.student.android",
+          "text_contains": ""
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "vibrate",
+          "pattern": "double"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "car-connected",
+      "name": "In the car",
+      "description": "When a Bluetooth device named 'Car' connects, sets media volume to 70% and opens Google Maps (tap to open).",
+      "enabled": true,
+      "tags": [
+        "driving"
+      ],
+      "triggers": [
+        {
+          "type": "bluetooth_device",
+          "name": "Car",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 70
+        },
+        {
+          "type": "open_app",
+          "package": "com.google.android.apps.maps"
+        },
+        {
+          "type": "notify",
+          "title": "Drive safe",
+          "text": "Maps is one tap away."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "car-disconnected",
+      "name": "Parked",
+      "description": "When the car disconnects, logs the time so you remember when you parked.",
+      "enabled": true,
+      "tags": [
+        "driving"
+      ],
+      "triggers": [
+        {
+          "type": "bluetooth_device",
+          "name": "Car",
+          "state": "disconnected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "set_variable",
+          "name": "parked_at",
+          "value": "{time}"
+        },
+        {
+          "type": "notify",
+          "title": "Parked",
+          "text": "Parked at {parked_at}."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "driving-dnd",
+      "name": "Driving focus",
+      "description": "While the car is connected, DND priority so only favourites ring through.",
+      "enabled": true,
+      "tags": [
+        "driving",
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "bluetooth_device",
+          "name": "Car",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "priority"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "driving-dnd-off",
+      "name": "Driving focus off",
+      "description": "Car disconnects: DND off.",
+      "enabled": true,
+      "tags": [
+        "driving",
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "bluetooth_device",
+          "name": "Car",
+          "state": "disconnected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "off"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "bus-timer",
+      "name": "Bus countdown",
+      "description": "Manual: 7-minute timer for the walk to the bus stop.",
+      "enabled": true,
+      "tags": [
+        "commute"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Bus timer"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "set_timer",
+          "seconds": 420,
+          "label": "Leave for the bus"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "headphones-in",
+      "name": "Headphones in",
+      "description": "Plugging in or connecting headphones sets media to 40% and resumes music.",
+      "enabled": true,
+      "tags": [
+        "music"
+      ],
+      "triggers": [
+        {
+          "type": "headset",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 40
+        },
+        {
+          "type": "media",
+          "command": "play"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "headphones-out",
+      "name": "Headphones out",
+      "description": "Disconnecting headphones pauses music so it does not blast from the speaker.",
+      "enabled": true,
+      "tags": [
+        "music"
+      ],
+      "triggers": [
+        {
+          "type": "headset",
+          "state": "disconnected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "media",
+          "command": "pause"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "gym-mode",
+      "name": "Gym mode (tile 3)",
+      "description": "Quick-settings tile 3: media 80%, ringer vibrate, opens Spotify.",
+      "enabled": true,
+      "tags": [
+        "fitness",
+        "music"
+      ],
+      "triggers": [
+        {
+          "type": "tile",
+          "slot": 3
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 80
+        },
+        {
+          "type": "ringer_mode",
+          "mode": "vibrate"
+        },
+        {
+          "type": "open_app",
+          "package": "com.spotify.music"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "skip-track",
+      "name": "Skip track",
+      "description": "Manual shortcut that skips to the next song.",
+      "enabled": true,
+      "tags": [
+        "music"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Next song"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "media",
+          "command": "next"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "quiet-hours-volume",
+      "name": "Quiet-hours volume cap",
+      "description": "At 22:30 every day caps media volume at 25%.",
+      "enabled": true,
+      "tags": [
+        "sleep",
+        "music"
+      ],
+      "triggers": [
+        {
+          "type": "time",
+          "at": "22:30",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ]
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "battery-low-20",
+      "name": "Battery at 20%",
+      "description": "Below 20% while not charging: dims the screen and turns off auto-rotate.",
+      "enabled": true,
+      "tags": [
+        "battery"
+      ],
+      "triggers": [
+        {
+          "type": "battery_level",
+          "direction": "below",
+          "percent": 20
+        }
+      ],
+      "conditions": [
+        {
+          "type": "charging",
+          "is": false
+        }
+      ],
+      "actions": [
+        {
+          "type": "brightness",
+          "mode": "manual",
+          "percent": 25
+        },
+        {
+          "type": "auto_rotate",
+          "enabled": false
+        },
+        {
+          "type": "notify",
+          "title": "Battery {battery}%",
+          "text": "Dimmed the screen to stretch it."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "battery-critical-10",
+      "name": "Battery at 10%",
+      "description": "Below 10%: speaks a warning and opens the battery saver panel.",
+      "enabled": true,
+      "tags": [
+        "battery"
+      ],
+      "triggers": [
+        {
+          "type": "battery_level",
+          "direction": "below",
+          "percent": 10
+        }
+      ],
+      "conditions": [
+        {
+          "type": "charging",
+          "is": false
+        }
+      ],
+      "actions": [
+        {
+          "type": "speak",
+          "text": "Battery at {battery} percent."
+        },
+        {
+          "type": "open_settings",
+          "panel": "battery_saver"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "battery-full-unplug",
+      "name": "Unplug at 85%",
+      "description": "Charging past 85% reminds you to unplug to protect battery health.",
+      "enabled": true,
+      "tags": [
+        "battery",
+        "charging"
+      ],
+      "triggers": [
+        {
+          "type": "battery_level",
+          "direction": "above",
+          "percent": 85
+        }
+      ],
+      "conditions": [
+        {
+          "type": "charging",
+          "is": true
+        }
+      ],
+      "actions": [
+        {
+          "type": "notify",
+          "title": "Battery at {battery}%",
+          "text": "Unplug to keep the battery healthy."
+        },
+        {
+          "type": "vibrate",
+          "pattern": "long"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "charging-confirm",
+      "name": "Charging confirmation",
+      "description": "Short buzz and log entry whenever the charger connects.",
+      "enabled": true,
+      "tags": [
+        "charging"
+      ],
+      "triggers": [
+        {
+          "type": "charger",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "vibrate",
+          "pattern": "short"
+        },
+        {
+          "type": "log",
+          "message": "Charging started at {time}, battery {battery}%"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "restore-after-boot",
+      "name": "Restore after restart",
+      "description": "After a reboot, reapplies normal ringer and brightness, then confirms RoutineForge is running.",
+      "enabled": true,
+      "tags": [
+        "system"
+      ],
+      "triggers": [
+        {
+          "type": "boot"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "ringer_mode",
+          "mode": "normal"
+        },
+        {
+          "type": "brightness",
+          "mode": "auto",
+          "percent": 50
+        },
+        {
+          "type": "notify",
+          "title": "RoutineForge",
+          "text": "Running again after restart."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "home-arrival",
+      "name": "Arrive home",
+      "description": "Joining home Wi-Fi turns the ringer to normal and media to 50%.",
+      "enabled": true,
+      "tags": [
+        "home",
+        "location"
+      ],
+      "triggers": [
+        {
+          "type": "wifi",
+          "ssid": "HOME-WIFI",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "ringer_mode",
+          "mode": "normal"
+        },
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 50
+        },
+        {
+          "type": "log",
+          "message": "Home at {time}"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "leave-home",
+      "name": "Leave home check",
+      "description": "Leaving home Wi-Fi in the morning reminds you about keys, wallet and student card.",
+      "enabled": true,
+      "tags": [
+        "home",
+        "location"
+      ],
+      "triggers": [
+        {
+          "type": "wifi",
+          "ssid": "HOME-WIFI",
+          "state": "disconnected"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "time_window",
+          "start": "06:00",
+          "end": "12:00"
+        }
+      ],
+      "actions": [
+        {
+          "type": "notify",
+          "title": "Got everything?",
+          "text": "Keys, wallet, student card, charger."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "ha-arrive",
+      "name": "Home Assistant: arrived",
+      "description": "Joining home Wi-Fi calls a Home Assistant webhook (replace the URL with yours).",
+      "enabled": true,
+      "tags": [
+        "home",
+        "smart-home"
+      ],
+      "triggers": [
+        {
+          "type": "wifi",
+          "ssid": "HOME-WIFI",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "webhook",
+          "method": "POST",
+          "url": "https://homeassistant.example.com/api/webhook/phone-home",
+          "body": "{\"event\":\"arrived\",\"battery\":\"{battery}\"}"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "ntfy-low-battery",
+      "name": "Tell another device the phone is dying",
+      "description": "Below 15% sends a push through ntfy.sh (change the topic).",
+      "enabled": true,
+      "tags": [
+        "battery",
+        "smart-home"
+      ],
+      "triggers": [
+        {
+          "type": "battery_level",
+          "direction": "below",
+          "percent": 15
+        }
+      ],
+      "conditions": [
+        {
+          "type": "charging",
+          "is": false
+        }
+      ],
+      "actions": [
+        {
+          "type": "webhook",
+          "method": "POST",
+          "url": "https://ntfy.sh/routineforge-change-me",
+          "body": "Phone battery at {battery}%"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "whatsapp-urgent",
+      "name": "Urgent WhatsApp",
+      "description": "A WhatsApp notification containing 'urgent' is read aloud even in vibrate mode.",
+      "enabled": true,
+      "tags": [
+        "notifications"
+      ],
+      "triggers": [
+        {
+          "type": "notification",
+          "package": "com.whatsapp",
+          "text_contains": "urgent"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "vibrate",
+          "pattern": "long"
+        },
+        {
+          "type": "speak",
+          "text": "Urgent message: {notification_title}. {notification_text}"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "discord-mention",
+      "name": "Discord mention log",
+      "description": "Logs Discord notifications that mention you, for later review.",
+      "enabled": true,
+      "tags": [
+        "notifications"
+      ],
+      "triggers": [
+        {
+          "type": "notification",
+          "package": "com.discord",
+          "text_contains": "mentioned you"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "log",
+          "message": "Discord: {notification_title} - {notification_text}"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "gmail-interview",
+      "name": "Interview email alert",
+      "description": "Gmail notification mentioning 'interview' buzzes and copies the subject to the clipboard.",
+      "enabled": true,
+      "tags": [
+        "notifications",
+        "career"
+      ],
+      "triggers": [
+        {
+          "type": "notification",
+          "package": "com.google.android.gm",
+          "text_contains": "interview"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "vibrate",
+          "pattern": "double"
+        },
+        {
+          "type": "clipboard",
+          "text": "{notification_title}"
+        },
+        {
+          "type": "notify",
+          "title": "Interview email",
+          "text": "{notification_title}"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "delivery-alert",
+      "name": "Package delivery",
+      "description": "A notification containing 'delivered' from any app triggers a spoken heads-up.",
+      "enabled": true,
+      "tags": [
+        "notifications",
+        "home"
+      ],
+      "triggers": [
+        {
+          "type": "notification",
+          "package": "",
+          "text_contains": "delivered"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "speak",
+          "text": "Heads up, a package was delivered."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "torch-toggle",
+      "name": "Flashlight toggle",
+      "description": "Manual home-screen shortcut that toggles the flashlight.",
+      "enabled": true,
+      "tags": [
+        "utility"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Flashlight"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "flashlight",
+          "state": "toggle"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "find-my-phone",
+      "name": "Find my phone",
+      "description": "Manual: max ring volume, ringer normal and a long buzz.",
+      "enabled": true,
+      "tags": [
+        "utility"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Find my phone"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "ringer_mode",
+          "mode": "normal"
+        },
+        {
+          "type": "volume",
+          "stream": "ring",
+          "percent": 100
+        },
+        {
+          "type": "vibrate",
+          "pattern": "long"
+        },
+        {
+          "type": "speak",
+          "text": "I am here."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "quick-note",
+      "name": "Quick note",
+      "description": "Manual: opens Samsung Notes.",
+      "enabled": true,
+      "tags": [
+        "utility"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Quick note"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "open_app",
+          "package": "com.samsung.android.app.notes"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "reading-mode",
+      "name": "Reading mode",
+      "description": "Manual: low brightness, auto-rotate off, DND priority.",
+      "enabled": true,
+      "tags": [
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Reading mode"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "brightness",
+          "mode": "manual",
+          "percent": 30
+        },
+        {
+          "type": "auto_rotate",
+          "enabled": false
+        },
+        {
+          "type": "dnd",
+          "mode": "priority"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "video-mode",
+      "name": "Video in landscape",
+      "description": "Manual: auto-rotate on, media 60%, brightness auto.",
+      "enabled": true,
+      "tags": [
+        "media"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Video mode"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "auto_rotate",
+          "enabled": true
+        },
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 60
+        },
+        {
+          "type": "brightness",
+          "mode": "auto",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "wifi-panel",
+      "name": "Wi-Fi panel",
+      "description": "Manual: opens the Wi-Fi panel (Android does not let apps toggle Wi-Fi directly).",
+      "enabled": true,
+      "tags": [
+        "utility"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Wi-Fi"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "open_settings",
+          "panel": "wifi"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "hydrate",
+      "name": "Hydration reminder",
+      "description": "Every 90 minutes between 09:00 and 21:00, a gentle reminder to drink water.",
+      "enabled": true,
+      "tags": [
+        "health"
+      ],
+      "triggers": [
+        {
+          "type": "interval",
+          "minutes": 90
+        }
+      ],
+      "conditions": [
+        {
+          "type": "time_window",
+          "start": "09:00",
+          "end": "21:00"
+        }
+      ],
+      "actions": [
+        {
+          "type": "notify",
+          "title": "Water",
+          "text": "Have a glass of water."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "stretch-break",
+      "name": "Stretch break",
+      "description": "Every hour on weekdays 10:00 to 18:00, a buzz to stand up.",
+      "enabled": true,
+      "tags": [
+        "health",
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "interval",
+          "minutes": 60
+        }
+      ],
+      "conditions": [
+        {
+          "type": "time_window",
+          "start": "10:00",
+          "end": "18:00"
+        },
+        {
+          "type": "day_of_week",
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "type": "vibrate",
+          "pattern": "double"
+        },
+        {
+          "type": "notify",
+          "title": "Stand up",
+          "text": "Two minutes of stretching."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "count-unlocks",
+      "name": "Count screen-ons",
+      "description": "Keeps a running log line each time the screen turns on during the day.",
+      "enabled": false,
+      "tags": [
+        "focus",
+        "logging"
+      ],
+      "triggers": [
+        {
+          "type": "screen",
+          "state": "on"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "time_window",
+          "start": "08:00",
+          "end": "23:00"
+        }
+      ],
+      "actions": [
+        {
+          "type": "log",
+          "message": "Screen on at {time}"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "leave-the-house",
+      "name": "Leaving the house",
+      "description": "Manual: runs 'leave-home' checks and caps volume, then reads out battery.",
+      "enabled": true,
+      "tags": [
+        "home"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Leaving"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "run_automation",
+          "id": "leave-home"
+        },
+        {
+          "type": "volume",
+          "stream": "media",
+          "percent": 40
+        },
+        {
+          "type": "speak",
+          "text": "Battery is {battery} percent. Have a good one."
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "morning-briefing",
+      "name": "Morning briefing",
+      "description": "Manual: reads out the day, date, time and battery, then opens the Samsung Calendar.",
+      "enabled": true,
+      "tags": [
+        "morning"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Briefing"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "speak",
+          "text": "It is {day}, {date}. The time is {time} and the battery is at {battery} percent."
+        },
+        {
+          "type": "open_app",
+          "package": "com.samsung.android.calendar"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "meeting-start",
+      "name": "Meeting starting",
+      "description": "Manual: vibrate, DND priority, opens Teams, and a reminder after 10 minutes that DND is still on.",
+      "enabled": true,
+      "tags": [
+        "work",
+        "focus"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Meeting"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "ringer_mode",
+          "mode": "vibrate"
+        },
+        {
+          "type": "dnd",
+          "mode": "priority"
+        },
+        {
+          "type": "open_app",
+          "package": "com.microsoft.teams"
+        },
+        {
+          "type": "wait",
+          "seconds": 600
+        },
+        {
+          "type": "notify",
+          "title": "Meeting",
+          "text": "DND stays on; tap Lecture mode off when done."
+        }
+      ]
+    }
+  ]
+}

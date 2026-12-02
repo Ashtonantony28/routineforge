@@ -1,0 +1,32 @@
+{
+  "schema": "routineforge/v1",
+  "id": "leave-home",
+  "name": "Leave home check",
+  "description": "Leaving home Wi-Fi in the morning reminds you about keys, wallet and student card.",
+  "enabled": true,
+  "tags": [
+    "home",
+    "location"
+  ],
+  "triggers": [
+    {
+      "type": "wifi",
+      "ssid": "HOME-WIFI",
+      "state": "disconnected"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "time_window",
+      "start": "06:00",
+      "end": "12:00"
+    }
+  ],
+  "actions": [
+    {
+      "type": "notify",
+      "title": "Got everything?",
+      "text": "Keys, wallet, student card, charger."
+    }
+  ]
+}

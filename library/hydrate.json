@@ -1,0 +1,30 @@
+{
+  "schema": "routineforge/v1",
+  "id": "hydrate",
+  "name": "Hydration reminder",
+  "description": "Every 90 minutes between 09:00 and 21:00, a gentle reminder to drink water.",
+  "enabled": true,
+  "tags": [
+    "health"
+  ],
+  "triggers": [
+    {
+      "type": "interval",
+      "minutes": 90
+    }
+  ],
+  "conditions": [
+    {
+      "type": "time_window",
+      "start": "09:00",
+      "end": "21:00"
+    }
+  ],
+  "actions": [
+    {
+      "type": "notify",
+      "title": "Water",
+      "text": "Have a glass of water."
+    }
+  ]
+}

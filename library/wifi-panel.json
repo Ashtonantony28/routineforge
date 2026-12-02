@@ -1,0 +1,23 @@
+{
+  "schema": "routineforge/v1",
+  "id": "wifi-panel",
+  "name": "Wi-Fi panel",
+  "description": "Manual: opens the Wi-Fi panel (Android does not let apps toggle Wi-Fi directly).",
+  "enabled": true,
+  "tags": [
+    "utility"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Wi-Fi"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "open_settings",
+      "panel": "wifi"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "routineforge/v1",
+  "id": "ntfy-low-battery",
+  "name": "Tell another device the phone is dying",
+  "description": "Below 15% sends a push through ntfy.sh (change the topic).",
+  "enabled": true,
+  "tags": [
+    "battery",
+    "smart-home"
+  ],
+  "triggers": [
+    {
+      "type": "battery_level",
+      "direction": "below",
+      "percent": 15
+    }
+  ],
+  "conditions": [
+    {
+      "type": "charging",
+      "is": false
+    }
+  ],
+  "actions": [
+    {
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://ntfy.sh/routineforge-change-me",
+      "body": "Phone battery at {battery}%"
+    }
+  ]
+}

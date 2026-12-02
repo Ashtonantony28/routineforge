@@ -1,0 +1,32 @@
+{
+  "schema": "routineforge/v1",
+  "id": "sunday-reset",
+  "name": "Sunday night reset",
+  "description": "Sunday 20:00 reminder to plan the week, charge earbuds and check Brightspace.",
+  "enabled": true,
+  "tags": [
+    "school",
+    "planning"
+  ],
+  "triggers": [
+    {
+      "type": "time",
+      "at": "20:00",
+      "days": [
+        "sun"
+      ]
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "notify",
+      "title": "Sunday reset",
+      "text": "Plan the week, charge earbuds, check Brightspace for due dates."
+    },
+    {
+      "type": "vibrate",
+      "pattern": "double"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "routineforge/v1",
+  "id": "assignment-check",
+  "name": "Weekday assignment check",
+  "description": "Weekdays at 17:00, reminds you to check Brightspace and Notes for what is due.",
+  "enabled": true,
+  "tags": [
+    "school"
+  ],
+  "triggers": [
+    {
+      "type": "time",
+      "at": "17:00",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ]
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "notify",
+      "title": "Due soon?",
+      "text": "Check Brightspace and your Samsung Notes to-do list."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "routineforge/v1",
+  "id": "meeting-start",
+  "name": "Meeting starting",
+  "description": "Manual: vibrate, DND priority, opens Teams, and a reminder after 10 minutes that DND is still on.",
+  "enabled": true,
+  "tags": [
+    "work",
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Meeting"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "ringer_mode",
+      "mode": "vibrate"
+    },
+    {
+      "type": "dnd",
+      "mode": "priority"
+    },
+    {
+      "type": "open_app",
+      "package": "com.microsoft.teams"
+    },
+    {
+      "type": "wait",
+      "seconds": 600
+    },
+    {
+      "type": "notify",
+      "title": "Meeting",
+      "text": "DND stays on; tap Lecture mode off when done."
+    }
+  ]
+}

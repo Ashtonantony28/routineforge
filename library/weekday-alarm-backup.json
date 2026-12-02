@@ -1,0 +1,33 @@
+{
+  "schema": "routineforge/v1",
+  "id": "weekday-alarm-backup",
+  "name": "Weekday backup alarm",
+  "description": "Every weekday at 21:30 sets a 07:45 backup alarm in Samsung Clock (tap the notification to confirm).",
+  "enabled": true,
+  "tags": [
+    "sleep",
+    "school"
+  ],
+  "triggers": [
+    {
+      "type": "time",
+      "at": "21:30",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ]
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "set_alarm",
+      "hour": 7,
+      "minute": 45,
+      "label": "Backup alarm"
+    }
+  ]
+}

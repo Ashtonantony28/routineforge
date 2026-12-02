@@ -1,0 +1,34 @@
+{
+  "schema": "routineforge/v1",
+  "id": "car-connected",
+  "name": "In the car",
+  "description": "When a Bluetooth device named 'Car' connects, sets media volume to 70% and opens Google Maps (tap to open).",
+  "enabled": true,
+  "tags": [
+    "driving"
+  ],
+  "triggers": [
+    {
+      "type": "bluetooth_device",
+      "name": "Car",
+      "state": "connected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 70
+    },
+    {
+      "type": "open_app",
+      "package": "com.google.android.apps.maps"
+    },
+    {
+      "type": "notify",
+      "title": "Drive safe",
+      "text": "Maps is one tap away."
+    }
+  ]
+}

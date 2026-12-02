@@ -1,0 +1,1181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ashtonantony28.github.io/routineforge/schema/routineforge-v1.schema.json",
+  "title": "RoutineForge automation v1",
+  "$ref": "#/$defs/automation",
+  "$defs": {
+    "trigger_time": {
+      "type": "object",
+      "description": "At a time of day on the chosen days.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "time"
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "24-hour local time, HH:MM"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "description": "Days it fires on"
+        }
+      },
+      "required": [
+        "type",
+        "at",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_interval": {
+      "type": "object",
+      "description": "Every N minutes (Android's floor is 15).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "interval"
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 15,
+          "maximum": 1440,
+          "description": "Period in minutes"
+        }
+      },
+      "required": [
+        "type",
+        "minutes"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_charger": {
+      "type": "object",
+      "description": "Charger plugged in or unplugged.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "charger"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "connected",
+            "disconnected"
+          ],
+          "description": "Edge that fires"
+        }
+      },
+      "required": [
+        "type",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_battery_level": {
+      "type": "object",
+      "description": "Battery level crosses a threshold.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "battery_level"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "below",
+            "above"
+          ],
+          "description": "Fires when it drops below or rises above"
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Threshold"
+        }
+      },
+      "required": [
+        "type",
+        "direction",
+        "percent"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_boot": {
+      "type": "object",
+      "description": "Phone finished starting up.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "boot"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_screen": {
+      "type": "object",
+      "description": "Screen turned on or off.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "screen"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "description": "Edge that fires"
+        }
+      },
+      "required": [
+        "type",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_headset": {
+      "type": "object",
+      "description": "Wired or Bluetooth headset connected or disconnected.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "headset"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "connected",
+            "disconnected"
+          ],
+          "description": "Edge that fires"
+        }
+      },
+      "required": [
+        "type",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_bluetooth_device": {
+      "type": "object",
+      "description": "A Bluetooth device connects or disconnects.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "bluetooth_device"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Device name as shown in Bluetooth settings; empty = any device"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "connected",
+            "disconnected"
+          ],
+          "description": "Edge that fires"
+        }
+      },
+      "required": [
+        "type",
+        "name",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_wifi": {
+      "type": "object",
+      "description": "Joins or leaves a Wi-Fi network.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "wifi"
+        },
+        "ssid": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Network name; empty = any network"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "connected",
+            "disconnected"
+          ],
+          "description": "Edge that fires"
+        }
+      },
+      "required": [
+        "type",
+        "ssid",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_notification": {
+      "type": "object",
+      "description": "A notification arrives from an app.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "notification"
+        },
+        "package": {
+          "type": "string",
+          "pattern": "^$|^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$",
+          "maxLength": 200,
+          "description": "App package, e.g. com.whatsapp; empty = any app"
+        },
+        "text_contains": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Case-insensitive text the title or body must contain; empty = any"
+        }
+      },
+      "required": [
+        "type",
+        "package",
+        "text_contains"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_manual": {
+      "type": "object",
+      "description": "Run from the app, a home-screen shortcut or a share link.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "manual"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Button/shortcut label"
+        }
+      },
+      "required": [
+        "type",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "trigger_tile": {
+      "type": "object",
+      "description": "Tap a RoutineForge quick-settings tile (slots 1-3).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "tile"
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Tile slot"
+        }
+      },
+      "required": [
+        "type",
+        "slot"
+      ],
+      "additionalProperties": false
+    },
+    "condition_time_window": {
+      "type": "object",
+      "description": "Current time is inside a window (may wrap past midnight).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "time_window"
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "HH:MM"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "description": "HH:MM"
+        }
+      },
+      "required": [
+        "type",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "condition_day_of_week": {
+      "type": "object",
+      "description": "Today is one of these days.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "day_of_week"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true,
+          "description": "Allowed days"
+        }
+      },
+      "required": [
+        "type",
+        "days"
+      ],
+      "additionalProperties": false
+    },
+    "condition_battery": {
+      "type": "object",
+      "description": "Battery is below or above a level.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "battery"
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "below",
+            "above"
+          ],
+          "description": "Comparison"
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Level"
+        }
+      },
+      "required": [
+        "type",
+        "op",
+        "percent"
+      ],
+      "additionalProperties": false
+    },
+    "condition_charging": {
+      "type": "object",
+      "description": "Phone is or is not charging.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "charging"
+        },
+        "is": {
+          "type": "boolean",
+          "description": "Required charging state"
+        }
+      },
+      "required": [
+        "type",
+        "is"
+      ],
+      "additionalProperties": false
+    },
+    "condition_ringer_mode": {
+      "type": "object",
+      "description": "Ringer is in this mode.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ringer_mode"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "vibrate",
+            "silent"
+          ],
+          "description": "Ringer mode"
+        }
+      },
+      "required": [
+        "type",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "condition_wifi_ssid": {
+      "type": "object",
+      "description": "Connected (or not) to a named Wi-Fi network.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "wifi_ssid"
+        },
+        "ssid": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Network name"
+        },
+        "connected": {
+          "type": "boolean",
+          "description": "Required state"
+        }
+      },
+      "required": [
+        "type",
+        "ssid",
+        "connected"
+      ],
+      "additionalProperties": false
+    },
+    "action_notify": {
+      "type": "object",
+      "description": "Post a notification.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "notify"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Title"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Body"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "action_speak": {
+      "type": "object",
+      "description": "Read text aloud with text-to-speech.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "speak"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Text to speak"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "action_vibrate": {
+      "type": "object",
+      "description": "Vibrate.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "vibrate"
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "short",
+            "long",
+            "double"
+          ],
+          "description": "Pattern"
+        }
+      },
+      "required": [
+        "type",
+        "pattern"
+      ],
+      "additionalProperties": false
+    },
+    "action_flashlight": {
+      "type": "object",
+      "description": "Torch on, off or toggle.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "flashlight"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "on",
+            "off",
+            "toggle"
+          ],
+          "description": "Torch state"
+        }
+      },
+      "required": [
+        "type",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "action_ringer_mode": {
+      "type": "object",
+      "description": "Set ringer mode.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ringer_mode"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "vibrate",
+            "silent"
+          ],
+          "description": "Mode"
+        }
+      },
+      "required": [
+        "type",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "action_dnd": {
+      "type": "object",
+      "description": "Set Do Not Disturb.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "dnd"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "priority",
+            "alarms",
+            "total_silence"
+          ],
+          "description": "Filter"
+        }
+      },
+      "required": [
+        "type",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "action_volume": {
+      "type": "object",
+      "description": "Set a volume stream to a percentage.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "volume"
+        },
+        "stream": {
+          "type": "string",
+          "enum": [
+            "media",
+            "ring",
+            "notification",
+            "alarm"
+          ],
+          "description": "Stream"
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Level"
+        }
+      },
+      "required": [
+        "type",
+        "stream",
+        "percent"
+      ],
+      "additionalProperties": false
+    },
+    "action_brightness": {
+      "type": "object",
+      "description": "Set screen brightness.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "brightness"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "manual"
+          ],
+          "description": "auto uses adaptive brightness; manual uses percent"
+        },
+        "percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Level for manual mode"
+        }
+      },
+      "required": [
+        "type",
+        "mode",
+        "percent"
+      ],
+      "additionalProperties": false
+    },
+    "action_auto_rotate": {
+      "type": "object",
+      "description": "Turn auto-rotate on or off.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "auto_rotate"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Auto-rotate"
+        }
+      },
+      "required": [
+        "type",
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "action_open_app": {
+      "type": "object",
+      "description": "Open an app.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "open_app"
+        },
+        "package": {
+          "type": "string",
+          "pattern": "^$|^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$",
+          "maxLength": 200,
+          "description": "App package"
+        }
+      },
+      "required": [
+        "type",
+        "package"
+      ],
+      "additionalProperties": false
+    },
+    "action_open_url": {
+      "type": "object",
+      "description": "Open a web page.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "open_url"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 2000,
+          "description": "https:// URL"
+        }
+      },
+      "required": [
+        "type",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "action_open_settings": {
+      "type": "object",
+      "description": "Open a settings panel (Android does not let apps flip these directly).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "open_settings"
+        },
+        "panel": {
+          "type": "string",
+          "enum": [
+            "wifi",
+            "internet",
+            "bluetooth",
+            "nfc",
+            "volume",
+            "battery_saver",
+            "location"
+          ],
+          "description": "Panel"
+        }
+      },
+      "required": [
+        "type",
+        "panel"
+      ],
+      "additionalProperties": false
+    },
+    "action_set_alarm": {
+      "type": "object",
+      "description": "Create an alarm in the Clock app.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "set_alarm"
+        },
+        "hour": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23,
+          "description": "Hour 0-23"
+        },
+        "minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 59,
+          "description": "Minute"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Alarm label"
+        }
+      },
+      "required": [
+        "type",
+        "hour",
+        "minute",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "action_set_timer": {
+      "type": "object",
+      "description": "Start a timer in the Clock app.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "set_timer"
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400,
+          "description": "Length"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Timer label"
+        }
+      },
+      "required": [
+        "type",
+        "seconds",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "action_clipboard": {
+      "type": "object",
+      "description": "Copy text to the clipboard.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "clipboard"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Text"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "action_webhook": {
+      "type": "object",
+      "description": "Send an HTTPS request (IFTTT, Home Assistant, ntfy...).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "webhook"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST"
+          ],
+          "description": "Method"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 2000,
+          "description": "https:// URL"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Request body for POST (JSON or text); empty for GET"
+        }
+      },
+      "required": [
+        "type",
+        "method",
+        "url",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "action_media": {
+      "type": "object",
+      "description": "Media control.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "media"
+        },
+        "command": {
+          "type": "string",
+          "enum": [
+            "play_pause",
+            "play",
+            "pause",
+            "next",
+            "previous"
+          ],
+          "description": "Key"
+        }
+      },
+      "required": [
+        "type",
+        "command"
+      ],
+      "additionalProperties": false
+    },
+    "action_set_variable": {
+      "type": "object",
+      "description": "Store a value for later {placeholders}.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "set_variable"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$",
+          "description": "Variable name"
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Value (placeholders allowed)"
+        }
+      },
+      "required": [
+        "type",
+        "name",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "action_wait": {
+      "type": "object",
+      "description": "Pause before the next action.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "wait"
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600,
+          "description": "Delay"
+        }
+      },
+      "required": [
+        "type",
+        "seconds"
+      ],
+      "additionalProperties": false
+    },
+    "action_run_automation": {
+      "type": "object",
+      "description": "Run another automation by id (skipping its triggers).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "run_automation"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$",
+          "description": "Automation id"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "action_log": {
+      "type": "object",
+      "description": "Write a line to the RoutineForge activity log.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "log"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Text"
+        }
+      },
+      "required": [
+        "type",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "automation": {
+      "type": "object",
+      "description": "One automation: when any trigger fires and every condition holds, run the actions in order.",
+      "properties": {
+        "schema": {
+          "type": "string",
+          "const": "routineforge/v1"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$",
+          "description": "Unique kebab-case id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Short human title"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "One sentence on what it does"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,47}$"
+          },
+          "maxItems": 8
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/trigger_time"
+              },
+              {
+                "$ref": "#/$defs/trigger_interval"
+              },
+              {
+                "$ref": "#/$defs/trigger_charger"
+              },
+              {
+                "$ref": "#/$defs/trigger_battery_level"
+              },
+              {
+                "$ref": "#/$defs/trigger_boot"
+              },
+              {
+                "$ref": "#/$defs/trigger_screen"
+              },
+              {
+                "$ref": "#/$defs/trigger_headset"
+              },
+              {
+                "$ref": "#/$defs/trigger_bluetooth_device"
+              },
+              {
+                "$ref": "#/$defs/trigger_wifi"
+              },
+              {
+                "$ref": "#/$defs/trigger_notification"
+              },
+              {
+                "$ref": "#/$defs/trigger_manual"
+              },
+              {
+                "$ref": "#/$defs/trigger_tile"
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/condition_time_window"
+              },
+              {
+                "$ref": "#/$defs/condition_day_of_week"
+              },
+              {
+                "$ref": "#/$defs/condition_battery"
+              },
+              {
+                "$ref": "#/$defs/condition_charging"
+              },
+              {
+                "$ref": "#/$defs/condition_ringer_mode"
+              },
+              {
+                "$ref": "#/$defs/condition_wifi_ssid"
+              }
+            ]
+          },
+          "maxItems": 8
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/action_notify"
+              },
+              {
+                "$ref": "#/$defs/action_speak"
+              },
+              {
+                "$ref": "#/$defs/action_vibrate"
+              },
+              {
+                "$ref": "#/$defs/action_flashlight"
+              },
+              {
+                "$ref": "#/$defs/action_ringer_mode"
+              },
+              {
+                "$ref": "#/$defs/action_dnd"
+              },
+              {
+                "$ref": "#/$defs/action_volume"
+              },
+              {
+                "$ref": "#/$defs/action_brightness"
+              },
+              {
+                "$ref": "#/$defs/action_auto_rotate"
+              },
+              {
+                "$ref": "#/$defs/action_open_app"
+              },
+              {
+                "$ref": "#/$defs/action_open_url"
+              },
+              {
+                "$ref": "#/$defs/action_open_settings"
+              },
+              {
+                "$ref": "#/$defs/action_set_alarm"
+              },
+              {
+                "$ref": "#/$defs/action_set_timer"
+              },
+              {
+                "$ref": "#/$defs/action_clipboard"
+              },
+              {
+                "$ref": "#/$defs/action_webhook"
+              },
+              {
+                "$ref": "#/$defs/action_media"
+              },
+              {
+                "$ref": "#/$defs/action_set_variable"
+              },
+              {
+                "$ref": "#/$defs/action_wait"
+              },
+              {
+                "$ref": "#/$defs/action_run_automation"
+              },
+              {
+                "$ref": "#/$defs/action_log"
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "name",
+        "description",
+        "enabled",
+        "tags",
+        "triggers",
+        "conditions",
+        "actions"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

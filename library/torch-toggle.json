@@ -1,0 +1,23 @@
+{
+  "schema": "routineforge/v1",
+  "id": "torch-toggle",
+  "name": "Flashlight toggle",
+  "description": "Manual home-screen shortcut that toggles the flashlight.",
+  "enabled": true,
+  "tags": [
+    "utility"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Flashlight"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "flashlight",
+      "state": "toggle"
+    }
+  ]
+}

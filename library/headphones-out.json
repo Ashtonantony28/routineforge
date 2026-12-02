@@ -1,0 +1,23 @@
+{
+  "schema": "routineforge/v1",
+  "id": "headphones-out",
+  "name": "Headphones out",
+  "description": "Disconnecting headphones pauses music so it does not blast from the speaker.",
+  "enabled": true,
+  "tags": [
+    "music"
+  ],
+  "triggers": [
+    {
+      "type": "headset",
+      "state": "disconnected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "media",
+      "command": "pause"
+    }
+  ]
+}

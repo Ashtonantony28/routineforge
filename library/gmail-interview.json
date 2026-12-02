@@ -1,0 +1,34 @@
+{
+  "schema": "routineforge/v1",
+  "id": "gmail-interview",
+  "name": "Interview email alert",
+  "description": "Gmail notification mentioning 'interview' buzzes and copies the subject to the clipboard.",
+  "enabled": true,
+  "tags": [
+    "notifications",
+    "career"
+  ],
+  "triggers": [
+    {
+      "type": "notification",
+      "package": "com.google.android.gm",
+      "text_contains": "interview"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "vibrate",
+      "pattern": "double"
+    },
+    {
+      "type": "clipboard",
+      "text": "{notification_title}"
+    },
+    {
+      "type": "notify",
+      "title": "Interview email",
+      "text": "{notification_title}"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "routineforge/v1",
+  "id": "base",
+  "name": "Base",
+  "description": "Fixture base.",
+  "enabled": true,
+  "tags": [
+    "test"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Run"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "set_variable",
+      "name": "who",
+      "value": "{device_name}"
+    },
+    {
+      "type": "notify",
+      "title": "Hi {who}",
+      "text": "{time}"
+    }
+  ]
+}

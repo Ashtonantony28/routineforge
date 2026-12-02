@@ -1,0 +1,33 @@
+{
+  "schema": "routineforge/v1",
+  "id": "battery-critical-10",
+  "name": "Battery at 10%",
+  "description": "Below 10%: speaks a warning and opens the battery saver panel.",
+  "enabled": true,
+  "tags": [
+    "battery"
+  ],
+  "triggers": [
+    {
+      "type": "battery_level",
+      "direction": "below",
+      "percent": 10
+    }
+  ],
+  "conditions": [
+    {
+      "type": "charging",
+      "is": false
+    }
+  ],
+  "actions": [
+    {
+      "type": "speak",
+      "text": "Battery at {battery} percent."
+    },
+    {
+      "type": "open_settings",
+      "panel": "battery_saver"
+    }
+  ]
+}

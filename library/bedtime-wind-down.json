@@ -1,0 +1,40 @@
+{
+  "schema": "routineforge/v1",
+  "id": "bedtime-wind-down",
+  "name": "Bedtime wind-down",
+  "description": "At 23:00 on school nights, dims the screen, turns on DND (alarms only) and reminds you to plug in.",
+  "enabled": true,
+  "tags": [
+    "sleep"
+  ],
+  "triggers": [
+    {
+      "type": "time",
+      "at": "23:00",
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu"
+      ]
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "brightness",
+      "mode": "manual",
+      "percent": 15
+    },
+    {
+      "type": "dnd",
+      "mode": "alarms"
+    },
+    {
+      "type": "notify",
+      "title": "Wind down",
+      "text": "Phone on the charger, alarm is set for tomorrow."
+    }
+  ]
+}

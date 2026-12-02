@@ -1,0 +1,824 @@
+{
+  "schema": "routineforge/v1",
+  "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri",
+    "sat",
+    "sun"
+  ],
+  "permissions": {
+    "post_notifications": "Show notifications (Android 13+ runtime permission)",
+    "dnd_access": "Do Not Disturb access (changing DND or silent mode)",
+    "write_settings": "Modify system settings (brightness, auto-rotate)",
+    "notification_listener": "Notification access (read incoming notifications)",
+    "exact_alarm": "Alarms & reminders (exact time triggers)",
+    "bluetooth_connect": "Nearby devices (Bluetooth device names)",
+    "location": "Precise location, allowed all the time (Android only reveals Wi-Fi names with it)"
+  },
+  "builtin_placeholders": [
+    "time",
+    "date",
+    "day",
+    "battery",
+    "charging",
+    "ssid",
+    "notification_app",
+    "notification_title",
+    "notification_text",
+    "device_name"
+  ],
+  "triggers": [
+    {
+      "type": "time",
+      "permissions": [
+        "exact_alarm"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "at",
+          "kind": "time",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "days",
+          "kind": "days",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "interval",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "minutes",
+          "kind": "int",
+          "enum": [],
+          "min": 15,
+          "max": 1440
+        }
+      ]
+    },
+    {
+      "type": "charger",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "state",
+          "kind": "enum",
+          "enum": [
+            "connected",
+            "disconnected"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "battery_level",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "direction",
+          "kind": "enum",
+          "enum": [
+            "below",
+            "above"
+          ],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "percent",
+          "kind": "int",
+          "enum": [],
+          "min": 1,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "type": "boot",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": []
+    },
+    {
+      "type": "screen",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "state",
+          "kind": "enum",
+          "enum": [
+            "on",
+            "off"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "headset",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "state",
+          "kind": "enum",
+          "enum": [
+            "connected",
+            "disconnected"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "bluetooth_device",
+      "permissions": [
+        "bluetooth_connect"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "state",
+          "kind": "enum",
+          "enum": [
+            "connected",
+            "disconnected"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "wifi",
+      "permissions": [
+        "location"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "ssid",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "state",
+          "kind": "enum",
+          "enum": [
+            "connected",
+            "disconnected"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "notification",
+      "permissions": [
+        "notification_listener"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "package",
+          "kind": "package",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "text_contains",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "manual",
+      "permissions": [],
+      "opens_ui": false,
+      "background": false,
+      "fields": [
+        {
+          "name": "label",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "tile",
+      "permissions": [],
+      "opens_ui": false,
+      "background": false,
+      "fields": [
+        {
+          "name": "slot",
+          "kind": "int",
+          "enum": [],
+          "min": 1,
+          "max": 3
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "type": "time_window",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "start",
+          "kind": "time",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "end",
+          "kind": "time",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "day_of_week",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "days",
+          "kind": "days",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "battery",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "op",
+          "kind": "enum",
+          "enum": [
+            "below",
+            "above"
+          ],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "percent",
+          "kind": "int",
+          "enum": [],
+          "min": 1,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "type": "charging",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "is",
+          "kind": "bool",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "ringer_mode",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "mode",
+          "kind": "enum",
+          "enum": [
+            "normal",
+            "vibrate",
+            "silent"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "wifi_ssid",
+      "permissions": [
+        "location"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "ssid",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "connected",
+          "kind": "bool",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "notify",
+      "permissions": [
+        "post_notifications"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "title",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "text",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "speak",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "text",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "vibrate",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "pattern",
+          "kind": "enum",
+          "enum": [
+            "short",
+            "long",
+            "double"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "flashlight",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "state",
+          "kind": "enum",
+          "enum": [
+            "on",
+            "off",
+            "toggle"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "ringer_mode",
+      "permissions": [
+        "dnd_access"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "mode",
+          "kind": "enum",
+          "enum": [
+            "normal",
+            "vibrate",
+            "silent"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "dnd",
+      "permissions": [
+        "dnd_access"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "mode",
+          "kind": "enum",
+          "enum": [
+            "off",
+            "priority",
+            "alarms",
+            "total_silence"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "volume",
+      "permissions": [
+        "dnd_access"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "stream",
+          "kind": "enum",
+          "enum": [
+            "media",
+            "ring",
+            "notification",
+            "alarm"
+          ],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "percent",
+          "kind": "int",
+          "enum": [],
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "type": "brightness",
+      "permissions": [
+        "write_settings"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "mode",
+          "kind": "enum",
+          "enum": [
+            "auto",
+            "manual"
+          ],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "percent",
+          "kind": "int",
+          "enum": [],
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "type": "auto_rotate",
+      "permissions": [
+        "write_settings"
+      ],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "enabled",
+          "kind": "bool",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "open_app",
+      "permissions": [],
+      "opens_ui": true,
+      "background": true,
+      "fields": [
+        {
+          "name": "package",
+          "kind": "package",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "open_url",
+      "permissions": [],
+      "opens_ui": true,
+      "background": true,
+      "fields": [
+        {
+          "name": "url",
+          "kind": "url",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "open_settings",
+      "permissions": [],
+      "opens_ui": true,
+      "background": true,
+      "fields": [
+        {
+          "name": "panel",
+          "kind": "enum",
+          "enum": [
+            "wifi",
+            "internet",
+            "bluetooth",
+            "nfc",
+            "volume",
+            "battery_saver",
+            "location"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "set_alarm",
+      "permissions": [],
+      "opens_ui": true,
+      "background": true,
+      "fields": [
+        {
+          "name": "hour",
+          "kind": "int",
+          "enum": [],
+          "min": 0,
+          "max": 23
+        },
+        {
+          "name": "minute",
+          "kind": "int",
+          "enum": [],
+          "min": 0,
+          "max": 59
+        },
+        {
+          "name": "label",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "set_timer",
+      "permissions": [],
+      "opens_ui": true,
+      "background": true,
+      "fields": [
+        {
+          "name": "seconds",
+          "kind": "int",
+          "enum": [],
+          "min": 1,
+          "max": 86400
+        },
+        {
+          "name": "label",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "clipboard",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "text",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "webhook",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "method",
+          "kind": "enum",
+          "enum": [
+            "GET",
+            "POST"
+          ],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "url",
+          "kind": "url",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "body",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "command",
+          "kind": "enum",
+          "enum": [
+            "play_pause",
+            "play",
+            "pause",
+            "next",
+            "previous"
+          ],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "set_variable",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "name",
+          "kind": "slug",
+          "enum": [],
+          "min": null,
+          "max": null
+        },
+        {
+          "name": "value",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "wait",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "seconds",
+          "kind": "int",
+          "enum": [],
+          "min": 1,
+          "max": 600
+        }
+      ]
+    },
+    {
+      "type": "run_automation",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "id",
+          "kind": "slug",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    },
+    {
+      "type": "log",
+      "permissions": [],
+      "opens_ui": false,
+      "background": true,
+      "fields": [
+        {
+          "name": "message",
+          "kind": "str",
+          "enum": [],
+          "min": null,
+          "max": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "routineforge/v1",
+  "id": "gym-mode",
+  "name": "Gym mode (tile 3)",
+  "description": "Quick-settings tile 3: media 80%, ringer vibrate, opens Spotify.",
+  "enabled": true,
+  "tags": [
+    "fitness",
+    "music"
+  ],
+  "triggers": [
+    {
+      "type": "tile",
+      "slot": 3
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 80
+    },
+    {
+      "type": "ringer_mode",
+      "mode": "vibrate"
+    },
+    {
+      "type": "open_app",
+      "package": "com.spotify.music"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "routineforge/v1",
+  "id": "lecture-mode",
+  "name": "Lecture mode (tile 1)",
+  "description": "Quick-settings tile 1: vibrate, DND priority only, and a 50-minute timer.",
+  "enabled": true,
+  "tags": [
+    "school",
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "tile",
+      "slot": 1
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "ringer_mode",
+      "mode": "vibrate"
+    },
+    {
+      "type": "dnd",
+      "mode": "priority"
+    },
+    {
+      "type": "set_timer",
+      "seconds": 3000,
+      "label": "Lecture"
+    },
+    {
+      "type": "notify",
+      "title": "Lecture mode",
+      "text": "DND on for 50 minutes."
+    }
+  ]
+}

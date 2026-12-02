@@ -1,0 +1,32 @@
+{
+  "schema": "routineforge/v1",
+  "id": "leave-the-house",
+  "name": "Leaving the house",
+  "description": "Manual: runs 'leave-home' checks and caps volume, then reads out battery.",
+  "enabled": true,
+  "tags": [
+    "home"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Leaving"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "run_automation",
+      "id": "leave-home"
+    },
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 40
+    },
+    {
+      "type": "speak",
+      "text": "Battery is {battery} percent. Have a good one."
+    }
+  ]
+}

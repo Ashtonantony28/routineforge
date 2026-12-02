@@ -1,0 +1,28 @@
+{
+  "schema": "routineforge/v1",
+  "id": "headphones-in",
+  "name": "Headphones in",
+  "description": "Plugging in or connecting headphones sets media to 40% and resumes music.",
+  "enabled": true,
+  "tags": [
+    "music"
+  ],
+  "triggers": [
+    {
+      "type": "headset",
+      "state": "connected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 40
+    },
+    {
+      "type": "media",
+      "command": "play"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "routineforge/v1",
+  "id": "brightspace-alert",
+  "name": "Brightspace announcement buzz",
+  "description": "When the Brightspace Pulse app posts a notification, vibrates twice so it is not missed.",
+  "enabled": true,
+  "tags": [
+    "school",
+    "notifications"
+  ],
+  "triggers": [
+    {
+      "type": "notification",
+      "package": "com.d2l.brightspace.student.android",
+      "text_contains": ""
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "vibrate",
+      "pattern": "double"
+    }
+  ]
+}

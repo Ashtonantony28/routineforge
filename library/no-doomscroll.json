@@ -1,0 +1,35 @@
+{
+  "schema": "routineforge/v1",
+  "id": "no-doomscroll",
+  "name": "Late-night screen nudge",
+  "description": "If the screen turns on after midnight, nudges you to go to sleep.",
+  "enabled": true,
+  "tags": [
+    "sleep",
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "screen",
+      "state": "on"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "time_window",
+      "start": "00:00",
+      "end": "05:00"
+    }
+  ],
+  "actions": [
+    {
+      "type": "vibrate",
+      "pattern": "short"
+    },
+    {
+      "type": "notify",
+      "title": "It's {time}",
+      "text": "Tomorrow-you would like some sleep."
+    }
+  ]
+}

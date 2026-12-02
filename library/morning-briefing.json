@@ -1,0 +1,27 @@
+{
+  "schema": "routineforge/v1",
+  "id": "morning-briefing",
+  "name": "Morning briefing",
+  "description": "Manual: reads out the day, date, time and battery, then opens the Samsung Calendar.",
+  "enabled": true,
+  "tags": [
+    "morning"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Briefing"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "speak",
+      "text": "It is {day}, {date}. The time is {time} and the battery is at {battery} percent."
+    },
+    {
+      "type": "open_app",
+      "package": "com.samsung.android.calendar"
+    }
+  ]
+}

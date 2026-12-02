@@ -1,0 +1,33 @@
+{
+  "schema": "routineforge/v1",
+  "id": "lecture-mode-off",
+  "name": "Lecture mode off (tile 2)",
+  "description": "Quick-settings tile 2: ends lecture mode.",
+  "enabled": true,
+  "tags": [
+    "school",
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "tile",
+      "slot": 2
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dnd",
+      "mode": "off"
+    },
+    {
+      "type": "ringer_mode",
+      "mode": "normal"
+    },
+    {
+      "type": "notify",
+      "title": "Lecture mode off",
+      "text": "Ringer back to normal."
+    }
+  ]
+}
