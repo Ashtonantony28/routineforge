@@ -60,6 +60,7 @@ class Validator(private val cat: Catalogue = Catalogue.default) {
             issues += r.issues
             perms += r.permissions
         }
+        issues += conflicts(autos)
         return Report(issues, perms)
     }
 
@@ -202,6 +203,13 @@ class Validator(private val cat: Catalogue = Catalogue.default) {
                     issues += Issue("W016", ap, "Placeholder is neither built-in nor set by set_variable: {$name}")
             }
         }
+        val lastWrite = mutableMapOf<String, Int>()
+        a.actions.forEachIndexed { i, x ->
+            if (x.type == "wait") { lastWrite.clear(); return@forEachIndexed }
+            val k = settingKey(x) ?: return@forEachIndexed
+            lastWrite[k]?.let { issues += Issue("W031", "$p.actions[$it]", "Overwritten later in the same run with no wait in between; this action has no effect ($k)") }
+            lastWrite[k] = i
+        }
         if (totalWait > MAX_TOTAL_WAIT_S) issues += Issue("E013", "$p.actions", "Total wait time exceeds 600 s ($totalWait s)")
 
         a.triggers.forEachIndexed { i, t ->
@@ -226,6 +234,35 @@ class Validator(private val cat: Catalogue = Catalogue.default) {
             }
         }
         return Report(issues, perms)
+    }
+
+    /** Which phone setting an action writes, or null (W030/W031; mirrors `setting_key`). */
+    fun settingKey(x: Item): String? = when (x.type) {
+        "dnd", "ringer_mode", "brightness", "auto_rotate" -> x.type
+        "volume" -> "volume:${x.str("stream")}"
+        "flashlight" -> if (x.str("state") != "toggle") "flashlight" else null
+        else -> null
+    }
+
+    private fun finalSettings(a: Automation): Map<String, JsonObject> {
+        val out = mutableMapOf<String, JsonObject>()
+        for (x in a.actions) settingKey(x)?.let { out[it] = x.fields }
+        return out
+    }
+
+    /** W030: two enabled automations share an identical trigger and write one setting differently. */
+    private fun conflicts(autos: List<Automation>): List<Issue> {
+        val out = mutableListOf<Issue>()
+        val finals = autos.map { finalSettings(it) }
+        for (i in autos.indices) for (j in i + 1 until autos.size) {
+            val a = autos[i]; val b = autos[j]
+            if (!(a.enabled && b.enabled)) continue
+            if (a.triggers.none { t -> b.triggers.any { u -> t.fields == u.fields } }) continue
+            for (k in (finals[i].keys intersect finals[j].keys).sorted())
+                if (finals[i].getValue(k) != finals[j].getValue(k))
+                    out += Issue("W030", "$.automations[$j]", "Another automation in the bundle fires on the same trigger and sets this to a different value: $k vs ${a.id}")
+        }
+        return out
     }
 
     private fun texts(el: JsonElement, top: Boolean = true): List<String> = when (el) {

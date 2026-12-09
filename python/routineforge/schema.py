@@ -154,7 +154,7 @@ def catalogue_json() -> dict[str, Any]:
     for section, items in cat.SECTIONS.items():
         out[section] = [
             {"type": it.type, "permissions": list(it.permissions), "opens_ui": it.opens_ui,
-             "background": it.background,
+             "background": it.background, "say": cat.SAY[section][it.type],
              "fields": [{"name": f.name, "kind": f.kind, "enum": list(f.enum), "min": f.min, "max": f.max}
                         for f in it.fields]}
             for it in items

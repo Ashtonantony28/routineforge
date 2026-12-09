@@ -29,6 +29,31 @@ def mk(**over):
 
 
 T_NIGHT = {"type": "time", "at": "23:00", "days": ["mon", "tue"]}
+# Extra automations for explain-golden.json that hit branches the library does not.
+EXPLAIN_EXTRA = [
+    mk(id="x-any", enabled=False,
+       triggers=[{"type": "wifi", "ssid": "", "state": "disconnected"},
+                 {"type": "bluetooth_device", "name": "", "state": "connected"},
+                 {"type": "notification", "package": "", "text_contains": ""},
+                 {"type": "time", "at": "07:05", "days": ["sat", "sun"]},
+                 {"type": "screen", "state": "off"}, {"type": "boot"}, {"type": "tile", "slot": 2}],
+       conditions=[{"type": "wifi_ssid", "ssid": "Home", "connected": False},
+                   {"type": "battery", "op": "above", "percent": 30}, {"type": "charging", "is": True},
+                   {"type": "ringer_mode", "mode": "silent"}, {"type": "day_of_week", "days": ["wed"]}],
+       actions=[{"type": "flashlight", "state": "on"}, {"type": "brightness", "mode": "manual", "percent": 40},
+                {"type": "set_timer", "seconds": 3725, "label": ""}, {"type": "set_alarm", "hour": 6, "minute": 5, "label": ""},
+                {"type": "wait", "seconds": 45}, {"type": "auto_rotate", "enabled": True},
+                {"type": "ringer_mode", "mode": "silent"}, {"type": "dnd", "mode": "total_silence"},
+                {"type": "open_url", "url": "https://example.com/" + "a" * 80},
+                {"type": "clipboard", "text": "x" * 70}, {"type": "webhook", "method": "GET", "url": "https://ntfy.sh/t", "body": ""},
+                {"type": "media", "command": "play_pause"}, {"type": "speak", "text": ""}]),
+    mk(id="x-interval", triggers=[{"type": "interval", "minutes": 120},
+                                  {"type": "battery_level", "direction": "above", "percent": 90},
+                                  {"type": "headset", "state": "disconnected"}],
+       actions=[{"type": "flashlight", "state": "off"}, {"type": "wait", "seconds": 3600},
+                {"type": "run_automation", "id": "base"}, {"type": "log", "message": "done"}]),
+]
+
 CASES: dict[str, tuple[object, list[str]]] = {
     # valid ------------------------------------------------------------------------------------
     "valid/minimal.json": (mk(), []),
@@ -45,6 +70,14 @@ CASES: dict[str, tuple[object, list[str]]] = {
     ]}, []),
     "valid/bundle-missing-target.json": ({"schema": "routineforge/bundle-v1", "name": "Missing", "automations": [
         mk(id="one", actions=[{"type": "run_automation", "id": "ghost"}])]}, ["W012"]),
+    "valid/warn-overwritten.json": (mk(actions=[{"type": "dnd", "mode": "priority"}, {"type": "dnd", "mode": "off"}]), ["W031"]),
+    "valid/overwrite-after-wait-ok.json": (mk(actions=[{"type": "volume", "stream": "media", "percent": 80}, {"type": "wait", "seconds": 60},
+                                                     {"type": "volume", "stream": "media", "percent": 20}]), []),
+    "valid/bundle-conflict.json": ({"schema": "routineforge/bundle-v1", "name": "Fight", "automations": [
+        mk(id="quiet", triggers=[{"type": "charger", "state": "connected"}], actions=[{"type": "dnd", "mode": "alarms"}]),
+        mk(id="loud", triggers=[{"type": "charger", "state": "connected"}], actions=[{"type": "dnd", "mode": "off"}]),
+        mk(id="agree", triggers=[{"type": "charger", "state": "connected"}], actions=[{"type": "dnd", "mode": "alarms"}], enabled=False),
+    ]}, ["W030"]),
     # schema errors ----------------------------------------------------------------------------
     "invalid/wrong-schema-id.json": (mk(schema="routineforge/v0"), ["E001"]),
     "invalid/unknown-action.json": (mk(actions=[{"type": "toggle_wifi", "state": "on"}]), ["E001"]),
@@ -86,7 +119,18 @@ def main() -> None:
     sample = CASES["valid/variables.json"][0]
     golden = {"payload": pack.encode(sample), "json": pack.minify(sample)}
     (ROOT / "pack-golden.json").write_text(json.dumps(golden, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {len(CASES)} fixtures")
+    # Explain parity (Kotlin Explain.kt must render the same text): every library automation plus
+    # every valid fixture, so each catalogue phrase and branch is pinned.
+    from routineforge.explain import explain
+    docs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT.parents[1] / "library").glob("*.json"))]
+    for rel, (doc, _) in sorted(CASES.items()):
+        if rel.startswith("valid/"):
+            docs += doc["automations"] if doc.get("schema") == "routineforge/bundle-v1" else [doc]
+    docs += EXPLAIN_EXTRA
+    golden_explain = [{"automation": d, "text": explain(d)} for d in docs]
+    (ROOT / "explain-golden.json").write_text(json.dumps(golden_explain, indent=2, ensure_ascii=False) + "\n",
+                                              encoding="utf-8")
+    print(f"wrote {len(CASES)} fixtures, {len(golden_explain)} explain cases")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,143 @@
+{
+ "description": "Variables across automations, run_automation nesting and the depth cap.",
+ "start": "2026-12-09T12:00",
+ "state": {
+  "battery": 50
+ },
+ "library": [],
+ "automations": [
+  {
+   "schema": "routineforge/v1",
+   "id": "outer",
+   "name": "Outer",
+   "description": "d",
+   "enabled": true,
+   "tags": [],
+   "triggers": [
+    {
+     "type": "manual",
+     "label": "Outer"
+    }
+   ],
+   "conditions": [],
+   "actions": [
+    {
+     "type": "set_variable",
+     "name": "who",
+     "value": "{device_name} at {time}"
+    },
+    {
+     "type": "run_automation",
+     "id": "inner"
+    },
+    {
+     "type": "log",
+     "message": "done {who}"
+    }
+   ]
+  },
+  {
+   "schema": "routineforge/v1",
+   "id": "inner",
+   "name": "Inner",
+   "description": "d",
+   "enabled": true,
+   "tags": [],
+   "triggers": [
+    {
+     "type": "manual",
+     "label": "Inner"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "battery",
+     "op": "above",
+     "percent": 10
+    }
+   ],
+   "actions": [
+    {
+     "type": "notify",
+     "title": "Hi {who}",
+     "text": "{battery}% {charging} {day}"
+    }
+   ]
+  },
+  {
+   "schema": "routineforge/v1",
+   "id": "ping",
+   "name": "Ping",
+   "description": "d",
+   "enabled": true,
+   "tags": [],
+   "triggers": [
+    {
+     "type": "manual",
+     "label": "Ping"
+    }
+   ],
+   "conditions": [],
+   "actions": [
+    {
+     "type": "run_automation",
+     "id": "pong"
+    }
+   ]
+  },
+  {
+   "schema": "routineforge/v1",
+   "id": "pong",
+   "name": "Pong",
+   "description": "d",
+   "enabled": true,
+   "tags": [],
+   "triggers": [
+    {
+     "type": "manual",
+     "label": "Pong"
+    }
+   ],
+   "conditions": [],
+   "actions": [
+    {
+     "type": "run_automation",
+     "id": "ping"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "at": "2026-12-09T12:01",
+   "set": {},
+   "event": {
+    "type": "manual",
+    "automation_id": "outer"
+   }
+  },
+  {
+   "at": "2026-12-09T12:02",
+   "set": {
+    "battery": 5
+   },
+   "event": {
+    "type": "manual",
+    "automation_id": "outer"
+   }
+  },
+  {
+   "at": "2026-12-09T12:03",
+   "set": {},
+   "event": {
+    "type": "manual",
+    "automation_id": "ping"
+   }
+  }
+ ],
+ "trace": [
+  "Wed 12:01 manual(automation_id=outer) -> outer ran [set_variable(name=who,value=Galaxy S26 at 12:01); inner>notify(title=Hi Galaxy S26 at 12:01,text=50% no Wednesday); run_automation(id=inner); log(message=done Galaxy S26 at 12:01)]",
+  "Wed 12:02 manual(automation_id=outer) -> outer ran [set_variable(name=who,value=Galaxy S26 at 12:02); run_automation(id=inner); log(message=done Galaxy S26 at 12:02)]",
+  "Wed 12:03 manual(automation_id=ping) -> ping ran [pong>ping>pong>ping>run_automation(id=pong); pong>ping>pong>run_automation(id=ping); pong>ping>run_automation(id=pong); pong>run_automation(id=ping); run_automation(id=pong)]"
+ ]
+}

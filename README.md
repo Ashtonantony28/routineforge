@@ -10,7 +10,7 @@ Built for the Samsung Galaxy S26 (Android 16, One UI), works on any Android 12+ 
 { "triggers":[{"type":"charger","state":"connected"}],
   "conditions":[{"type":"time_window","start":"22:00","end":"03:00"}],
   "actions":[{"type":"dnd","mode":"alarms"},{"type":"brightness","mode":"manual","percent":5}] }
-        │  validator: schema + 14 semantic rules (never-fires, loops, Android background limits)
+        │  validator: schema + 16 semantic rules (never-fires, loops, conflicts, background limits)
         ▼
 routineforge://import?d=ZVHRSgQx…   ← tap on the phone, or scan the QR code
         │  RoutineForge app re-validates, shows permissions, installs
@@ -30,9 +30,11 @@ write is one the phone is guaranteed to run, and both sides are tested in CI. Se
 | Part | Where | What it does |
 |---|---|---|
 | Catalogue + schema | `python/routineforge/catalogue.py`, `schema/` | 12 triggers, 6 conditions, 21 actions; JSON Schema generated from one table |
-| Validator | `python/routineforge/validate.py`, `android/engine/…/Validator.kt` | Twin validators with identical rule codes, checked on 28 shared fixtures |
+| Validator | `python/routineforge/validate.py`, `android/engine/…/Validator.kt` | Twin validators with identical rule codes, checked on 31 shared fixtures; flags automations fighting over a setting (W030) and dead writes (W031) |
 | AI generator | `python/routineforge/generate.py`, `android/app/…/ai/PhoneGenerator.kt` | Claude Opus 5.5 + structured outputs + one repair turn, from the CLI or on the phone |
 | Starter library | `library/` (50 files), `bundles/starter-library.json` | Sleep, school, driving, battery, home, notifications, focus |
+| Day simulator | `python/routineforge/engine.py`, `rf simulate` | Replays a scripted day through the whole library; Kotlin engine matches the trace line for line ([docs/SIMULATOR.md](docs/SIMULATOR.md)) |
+| Plain-English explain | `python/routineforge/explain.py`, `android/engine/…/Explain.kt` | One generated sentence per automation, shown in the gallery, import preview and app |
 | Gallery | `rf gallery` → GitHub Pages | One card + QR code per automation, and the `/i/` import page |
 | Android app | `android/app` | Import, permission checklist, triggers, quick-settings tiles, home-screen shortcuts, log |
 
@@ -44,6 +46,8 @@ write is one the phone is guaranteed to run, and both sides are tested in CI. Se
 pip install -e '.[dev]'
 rf validate library/                       # 50/50 valid
 rf pack library/bedtime-wind-down.json --qr bedtime.png
+rf explain library/pomodoro.json           # "When you tap \"Pomodoro\": turn Do Not Disturb on ..."
+rf simulate examples/school-day.json       # replay a Monday through the starter library
 export ANTHROPIC_API_KEY=…                 # only for generation
 rf generate "every weekday at 7:15 read me the time and battery"
 rf generate --file my-ideas.txt --out library/mine/
@@ -57,7 +61,7 @@ Phone setup: [docs/PHONE-SETUP.md](docs/PHONE-SETUP.md).
 | What | Command |
 |---|---|
 | Schema files current, library valid, Python tests | `rf schema && rf validate library bundles -q && pytest -q` |
-| Kotlin engine (parity with Python on every fixture) | `cd android && ./gradlew :engine:test` |
+| Kotlin engine (parity with Python on validator fixtures, day traces and explain text) | `cd android && ./gradlew :engine:test` |
 | App unit tests + debug APK | `cd android && ./gradlew :app:testDebugUnitTest :app:assembleDebug` |
 
 ## Honest limits

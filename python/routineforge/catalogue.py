@@ -167,3 +167,56 @@ def item(section: str, type_: str) -> Item:
         if it.type == type_:
             return it
     raise KeyError(f"{section}.{type_}")
+
+# Plain-English phrase per item, rendered by ``routineforge.explain`` and its Kotlin twin
+# (``Explain.kt``). Mini-language: ``{f}`` formats field f by its kind; ``{f:02}`` zero-pads an
+# int; ``{f:dur}`` formats seconds as "1 h 30 min"; ``{f?A|B}`` picks A when f is truthy (true,
+# non-empty, non-zero) else B; ``{f=v?A|B}`` picks A when f equals v. A and B may nest.
+SAY: dict[str, dict[str, str]] = {
+    "triggers": {
+        "time": "it's {at} {days}",
+        "interval": "another {minutes} minutes pass",
+        "charger": "the charger is {state}",
+        "battery_level": "the battery {direction=below?drops below|rises above} {percent}%",
+        "boot": "the phone starts up",
+        "screen": "the screen turns {state}",
+        "headset": "a headset is {state}",
+        "bluetooth_device": "{name?{name}|any Bluetooth device} {state=connected?connects|disconnects}",
+        "wifi": "the phone {state=connected?joins|leaves} {ssid?{ssid}|any Wi-Fi network}",
+        "notification": "a notification arrives from {package?{package}|any app}"
+                        "{text_contains? containing {text_contains}|}",
+        "manual": "you tap {label}",
+        "tile": "you tap quick-settings tile {slot}",
+    },
+    "conditions": {
+        "time_window": "it's between {start} and {end}",
+        "day_of_week": "it's {days}",
+        "battery": "the battery is {op} {percent}%",
+        "charging": "the phone is {is?charging|not charging}",
+        "ringer_mode": "the ringer is on {mode}",
+        "wifi_ssid": "the phone is {connected?connected|not connected} to {ssid}",
+    },
+    "actions": {
+        "notify": "show a notification {title}",
+        "speak": "say {text}",
+        "vibrate": "vibrate ({pattern})",
+        "flashlight": "{state=toggle?toggle the flashlight|turn the flashlight {state}}",
+        "ringer_mode": "set the ringer to {mode}",
+        "dnd": "{mode=off?turn Do Not Disturb off|turn Do Not Disturb on ({mode})}",
+        "volume": "set {stream} volume to {percent}%",
+        "brightness": "{mode=auto?switch to adaptive brightness|set brightness to {percent}%}",
+        "auto_rotate": "turn auto-rotate {enabled?on|off}",
+        "open_app": "open {package}",
+        "open_url": "open {url}",
+        "open_settings": "open the {panel} settings",
+        "set_alarm": "set an alarm for {hour:02}:{minute:02}{label? called {label}|}",
+        "set_timer": "start a {seconds:dur} timer{label? called {label}|}",
+        "clipboard": "copy {text} to the clipboard",
+        "webhook": "send a {method} request to {url}",
+        "media": "press media {command}",
+        "set_variable": "set {name} to {value}",
+        "wait": "wait {seconds:dur}",
+        "run_automation": "run {id}",
+        "log": "log {message}",
+    },
+}

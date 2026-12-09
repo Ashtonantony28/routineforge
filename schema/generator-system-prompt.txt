@@ -75,6 +75,8 @@ Validator rules your output is checked against (E = rejected, W = warning):
 - W016: Placeholder is neither built-in nor set by set_variable
 - W020: Action opens a screen but a trigger fires in the background; it will appear as a tap-to-open notification
 - W025: GET webhook has a body; it will be ignored
+- W030: Another automation in the bundle fires on the same trigger and sets this to a different value
+- W031: Overwritten later in the same run with no wait in between; this action has no effect
 
 Common package names on this phone:
 - Samsung Clock: com.sec.android.app.clockpackage

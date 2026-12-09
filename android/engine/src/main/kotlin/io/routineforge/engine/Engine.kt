@@ -59,7 +59,12 @@ interface Platform {
     suspend fun perform(action: Item, ctx: RunContext): Outcome
 }
 
-data class RunRecord(val automationId: String, val event: Event, val ran: Boolean, val reason: String, val outcomes: List<Pair<String, Outcome>>)
+data class RunRecord(
+    val automationId: String, val event: Event, val ran: Boolean, val reason: String,
+    val outcomes: List<Pair<String, Outcome>>,
+    /** Canonical action lines, identical to routineforge.engine.fmt_action (ADR 0007 parity). */
+    val trace: List<String> = emptyList(),
+)
 
 /**
  * The automation engine: match an event against triggers, check conditions, run actions in order.
@@ -132,6 +137,7 @@ class Engine(
         if (failed != null) return RunRecord(a.id, event, false, "condition ${failed.type} not met", emptyList())
         val ctx = RunContext(a, event, userInitiated)
         val outcomes = mutableListOf<Pair<String, Outcome>>()
+        val trace = mutableListOf<String>()
         for (raw in a.actions) {
             val x = expand(raw, event)
             val outcome = try {
@@ -144,7 +150,10 @@ class Engine(
                         when {
                             target == null -> Outcome.Failed("no automation ${x.str("id")}")
                             depth >= MAX_DEPTH -> Outcome.Failed("run_automation nested deeper than $MAX_DEPTH")
-                            else -> run(target, event, userInitiated, depth + 1).let { if (it.ran) Outcome.Done else Outcome.Skipped(it.reason) }
+                            else -> run(target, event, userInitiated, depth + 1).let { sub ->
+                                trace += sub.trace.map { "${target.id}>$it" }
+                                if (sub.ran) Outcome.Done else Outcome.Skipped(sub.reason)
+                            }
                         }
                     }
                     else -> platform.perform(x, ctx)
@@ -154,9 +163,10 @@ class Engine(
                 Outcome.Failed(e.message ?: e.javaClass.simpleName)
             }
             outcomes += x.type to outcome
+            trace += formatAction(x)
             if (outcome is Outcome.Failed) log("[${a.id}] ${x.type} failed: ${outcome.reason}")
         }
-        return RunRecord(a.id, event, true, "ran", outcomes)
+        return RunRecord(a.id, event, true, "ran", outcomes, trace)
     }
 
     /** Replace {placeholders} in every string field (type excluded). Unknown names stay as written. */
@@ -176,7 +186,7 @@ class Engine(
         return mapOf(
             "time" to now.format(HHMM),
             "date" to now.toLocalDate().toString(),
-            "day" to now.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()),
+            "day" to now.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.ENGLISH),
             "battery" to state.battery().toString(),
             "charging" to if (state.charging()) "yes" else "no",
             "ssid" to (state.ssid() ?: ""),
@@ -189,6 +199,16 @@ class Engine(
 
     companion object {
         const val MAX_DEPTH = 4
+
+        private fun fmt(v: kotlinx.serialization.json.JsonElement): String = when (v) {
+            is kotlinx.serialization.json.JsonArray -> v.joinToString("|") { fmt(it) }
+            is JsonPrimitive -> v.content
+            else -> v.toString()
+        }
+
+        /** `type(k=v,k=v)` in field order; lists joined with `|`. */
+        fun formatAction(i: Item): String =
+            i.type + "(" + i.fields.entries.filter { it.key != "type" }.joinToString(",") { "${it.key}=${fmt(it.value)}" } + ")"
         val HHMM: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
     }
 }

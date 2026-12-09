@@ -19,6 +19,8 @@ data class ItemSpec(
     val permissions: List<String>,
     val opensUi: Boolean,
     val background: Boolean,
+    /** Plain-English phrase template rendered by [Explain] (`catalogue.SAY`). */
+    val say: String,
 )
 
 /**
@@ -52,6 +54,7 @@ class Catalogue private constructor(root: JsonObject) {
                     permissions = o.getValue("permissions").jsonArray.map { it.jsonPrimitive.content },
                     opensUi = o.getValue("opens_ui").jsonPrimitive.boolean,
                     background = o.getValue("background").jsonPrimitive.boolean,
+                    say = o.getValue("say").jsonPrimitive.content,
                 )
                 spec.type to spec
             }

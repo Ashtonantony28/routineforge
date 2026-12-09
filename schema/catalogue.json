@@ -38,6 +38,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "it's {at} {days}",
       "fields": [
         {
           "name": "at",
@@ -60,6 +61,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "another {minutes} minutes pass",
       "fields": [
         {
           "name": "minutes",
@@ -75,6 +77,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "the charger is {state}",
       "fields": [
         {
           "name": "state",
@@ -93,6 +96,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "the battery {direction=below?drops below|rises above} {percent}%",
       "fields": [
         {
           "name": "direction",
@@ -118,6 +122,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "the phone starts up",
       "fields": []
     },
     {
@@ -125,6 +130,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "the screen turns {state}",
       "fields": [
         {
           "name": "state",
@@ -143,6 +149,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "a headset is {state}",
       "fields": [
         {
           "name": "state",
@@ -163,6 +170,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "{name?{name}|any Bluetooth device} {state=connected?connects|disconnects}",
       "fields": [
         {
           "name": "name",
@@ -190,6 +198,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "the phone {state=connected?joins|leaves} {ssid?{ssid}|any Wi-Fi network}",
       "fields": [
         {
           "name": "ssid",
@@ -217,6 +226,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "a notification arrives from {package?{package}|any app}{text_contains? containing {text_contains}|}",
       "fields": [
         {
           "name": "package",
@@ -239,6 +249,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": false,
+      "say": "you tap {label}",
       "fields": [
         {
           "name": "label",
@@ -254,6 +265,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": false,
+      "say": "you tap quick-settings tile {slot}",
       "fields": [
         {
           "name": "slot",
@@ -271,6 +283,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "it's between {start} and {end}",
       "fields": [
         {
           "name": "start",
@@ -293,6 +306,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "it's {days}",
       "fields": [
         {
           "name": "days",
@@ -308,6 +322,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "the battery is {op} {percent}%",
       "fields": [
         {
           "name": "op",
@@ -333,6 +348,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "the phone is {is?charging|not charging}",
       "fields": [
         {
           "name": "is",
@@ -348,6 +364,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "the ringer is on {mode}",
       "fields": [
         {
           "name": "mode",
@@ -369,6 +386,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "the phone is {connected?connected|not connected} to {ssid}",
       "fields": [
         {
           "name": "ssid",
@@ -395,6 +413,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "show a notification {title}",
       "fields": [
         {
           "name": "title",
@@ -417,6 +436,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "say {text}",
       "fields": [
         {
           "name": "text",
@@ -432,6 +452,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "vibrate ({pattern})",
       "fields": [
         {
           "name": "pattern",
@@ -451,6 +472,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "{state=toggle?toggle the flashlight|turn the flashlight {state}}",
       "fields": [
         {
           "name": "state",
@@ -472,6 +494,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "set the ringer to {mode}",
       "fields": [
         {
           "name": "mode",
@@ -493,6 +516,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "{mode=off?turn Do Not Disturb off|turn Do Not Disturb on ({mode})}",
       "fields": [
         {
           "name": "mode",
@@ -515,6 +539,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "set {stream} volume to {percent}%",
       "fields": [
         {
           "name": "stream",
@@ -544,6 +569,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "{mode=auto?switch to adaptive brightness|set brightness to {percent}%}",
       "fields": [
         {
           "name": "mode",
@@ -571,6 +597,7 @@
       ],
       "opens_ui": false,
       "background": true,
+      "say": "turn auto-rotate {enabled?on|off}",
       "fields": [
         {
           "name": "enabled",
@@ -586,6 +613,7 @@
       "permissions": [],
       "opens_ui": true,
       "background": true,
+      "say": "open {package}",
       "fields": [
         {
           "name": "package",
@@ -601,6 +629,7 @@
       "permissions": [],
       "opens_ui": true,
       "background": true,
+      "say": "open {url}",
       "fields": [
         {
           "name": "url",
@@ -616,6 +645,7 @@
       "permissions": [],
       "opens_ui": true,
       "background": true,
+      "say": "open the {panel} settings",
       "fields": [
         {
           "name": "panel",
@@ -639,6 +669,7 @@
       "permissions": [],
       "opens_ui": true,
       "background": true,
+      "say": "set an alarm for {hour:02}:{minute:02}{label? called {label}|}",
       "fields": [
         {
           "name": "hour",
@@ -668,6 +699,7 @@
       "permissions": [],
       "opens_ui": true,
       "background": true,
+      "say": "start a {seconds:dur} timer{label? called {label}|}",
       "fields": [
         {
           "name": "seconds",
@@ -690,6 +722,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "copy {text} to the clipboard",
       "fields": [
         {
           "name": "text",
@@ -705,6 +738,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "send a {method} request to {url}",
       "fields": [
         {
           "name": "method",
@@ -737,6 +771,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "press media {command}",
       "fields": [
         {
           "name": "command",
@@ -758,6 +793,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "set {name} to {value}",
       "fields": [
         {
           "name": "name",
@@ -780,6 +816,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "wait {seconds:dur}",
       "fields": [
         {
           "name": "seconds",
@@ -795,6 +832,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "run {id}",
       "fields": [
         {
           "name": "id",
@@ -810,6 +848,7 @@
       "permissions": [],
       "opens_ui": false,
       "background": true,
+      "say": "log {message}",
       "fields": [
         {
           "name": "message",

@@ -15,6 +15,13 @@
   "valid/bundle-missing-target.json": [
     "W012"
   ],
+  "valid/warn-overwritten.json": [
+    "W031"
+  ],
+  "valid/overwrite-after-wait-ok.json": [],
+  "valid/bundle-conflict.json": [
+    "W030"
+  ],
   "invalid/wrong-schema-id.json": [
     "E001"
   ],

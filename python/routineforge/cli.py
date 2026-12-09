@@ -1,4 +1,4 @@
-"""``rf`` command line: schema, validate, generate, pack, decode, gallery."""
+"""``rf`` command line: schema, validate, generate, pack, decode, simulate, explain, gallery."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import pack
 from .schema import GENERATED, dumps
+from .catalogue import BUNDLE_ID
 from .validate import validate
 
 REPO = Path(__file__).resolve().parents[2]
@@ -106,6 +107,46 @@ def cmd_decode(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_simulate(args: argparse.Namespace) -> int:
+    from .engine import simulate
+
+    scenario = json.loads(Path(args.scenario).read_text(encoding="utf-8"))
+    autos = []
+    for f in _files(args.automations):
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        report = validate(doc)
+        if not report.ok:
+            print(f"skipping invalid {f}: {report.codes()}", file=sys.stderr)
+            continue
+        autos += doc["automations"] if "automations" in doc else [doc]
+    autos += scenario.get("automations", [])
+    trace, log = simulate(autos, scenario)
+    for line in trace:
+        if args.all or " ran " in line:
+            print(line)
+    if log:
+        print("\nactivity log:")
+        print(*("  " + l for l in log), sep="\n")
+    ran = sum(" ran " in l for l in trace)
+    print(f"\n{ran} runs, {len(trace) - ran} skipped by conditions, {len(autos)} automations")
+    return 0
+
+
+def cmd_explain(args: argparse.Namespace) -> int:
+    from .explain import explain
+
+    for path in args.files:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        report = validate(doc)
+        if not report.ok:
+            print(f"{path}: invalid ({', '.join(report.codes)})", file=sys.stderr)
+            return 1
+        autos = doc["automations"] if doc.get("schema") == BUNDLE_ID else [doc]
+        for a in autos:
+            print(f"{a['id']}: {explain(a)}")
+    return 0
+
+
 def cmd_gallery(args: argparse.Namespace) -> int:
     from .gallery import build
 
@@ -143,6 +184,15 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("payload")
     s.set_defaults(fn=cmd_decode)
 
+    s = sub.add_parser("simulate", help="replay a scripted day of phone events through the reference engine")
+    s.add_argument("scenario", help="scenario JSON (see docs/SIMULATOR.md)")
+    s.add_argument("automations", nargs="*", default=[str(REPO / "library")])
+    s.add_argument("--all", action="store_true", help="also show runs skipped by conditions")
+    s.set_defaults(fn=cmd_simulate)
+
+    s = sub.add_parser("explain", help="describe automations in plain English")
+    s.add_argument("files", nargs="+")
+    s.set_defaults(fn=cmd_explain)
     s = sub.add_parser("gallery", help="build the static gallery site")
     s.add_argument("--library", default=str(REPO / "library"))
     s.add_argument("--out", default=str(REPO / "site" / "dist"))

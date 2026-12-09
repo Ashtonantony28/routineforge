@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.routineforge.engine.Automation
+import io.routineforge.engine.Explain
 import io.routineforge.engine.Catalogue
 import io.routineforge.engine.Item
 import io.routineforge.engine.Report
@@ -38,14 +39,14 @@ fun permissionsOf(a: Automation, cat: Catalogue = Catalogue.default): Set<String
     (a.triggers.map { "triggers" to it } + a.conditions.map { "conditions" to it } + a.actions.map { "actions" to it })
         .flatMap { (s, i) -> cat.spec(s, i.type)?.permissions.orEmpty() }.toSet()
 
+private val explainer by lazy { Explain() }
+
 @Composable
 fun AutomationSummary(a: Automation) {
     Text(a.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     Text(a.description, style = MaterialTheme.typography.bodyMedium)
     Spacer(Modifier.height(4.dp))
-    Text("When: " + a.triggers.joinToString(" or ") { summarize(it) }, style = MaterialTheme.typography.bodySmall)
-    if (a.conditions.isNotEmpty()) Text("If: " + a.conditions.joinToString(" and ") { summarize(it) }, style = MaterialTheme.typography.bodySmall)
-    Text("Do: " + a.actions.joinToString(" → ") { it.type.replace('_', ' ') }, style = MaterialTheme.typography.bodySmall)
+    Text(explainer.explain(a), style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable

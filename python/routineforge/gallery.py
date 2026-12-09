@@ -9,6 +9,7 @@ import shutil
 from pathlib import Path
 
 from . import pack
+from .explain import explain
 from .validate import validate
 
 CSS = """
@@ -18,7 +19,7 @@ CSS = """
 header,main{max-width:1100px;margin:0 auto;padding:16px}h1{margin:8px 0 4px;font-size:26px}p.lead{color:var(--quiet);margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.card h2{font-size:16px;margin:0}.card p{margin:0;color:var(--quiet);font-size:14px}
+.card h2{font-size:16px;margin:0}.card p.say{color:var(--ink);font-size:13px;border-left:3px solid var(--accent);padding-left:8px}.card p{margin:0;color:var(--quiet);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:4px}.chip{background:var(--chip);border-radius:99px;padding:1px 8px;font-size:12px;color:var(--quiet)}
 .qr{align-self:center;width:150px;height:150px;background:#fff;border-radius:6px;padding:4px}.qr svg{width:100%;height:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}a.btn{color:var(--accent);text-decoration:none;font-weight:600;font-size:14px}
@@ -37,6 +38,7 @@ INDEX = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 </body></html>"""
 
 CARD = """<section class="card" data-k="{key}"><h2>{name}</h2><p>{desc}</p>
+<p class="say">{say}</p>
 <div class="chips">{chips}</div><div class="qr" title="Scan to import">{qr}</div>
 <div class="row"><a class="btn" href="{app}">Add to phone</a><a class="btn" href="{web}">Preview</a><a class="btn" href="library/{id}.json" download>JSON</a></div></section>"""
 
@@ -74,7 +76,7 @@ def build(library: Path, out: Path) -> int:
         chips += [f"needs {p.replace('_', ' ')}" for p in sorted(report.permissions)]
         key = " ".join([doc["name"], doc["description"], *chips]).lower()
         cards.append(CARD.format(
-            key=html.escape(key), name=html.escape(doc["name"]), desc=html.escape(doc["description"]),
+            key=html.escape(key), name=html.escape(doc["name"]), desc=html.escape(doc["description"]), say=html.escape(explain(doc)),
             chips="".join(f'<span class="chip">{html.escape(c)}</span>' for c in chips),
             qr=pack.qr_svg(web), app=html.escape(pack.app_link(doc)), web=html.escape(web), id=doc["id"]))
     (out / "index.html").write_text(INDEX.format(css=CSS, n=len(files), cards="\n".join(cards)), encoding="utf-8")

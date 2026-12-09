@@ -1,0 +1,609 @@
+{
+ "description": "A Monday on campus with the whole starter library installed.",
+ "start": "2026-12-07T06:30",
+ "state": {
+  "battery": 88,
+  "charging": true,
+  "ringer": "normal",
+  "ssid": "HOME-WIFI"
+ },
+ "library": [
+  "assignment-check",
+  "battery-critical-10",
+  "battery-full-unplug",
+  "battery-low-20",
+  "bedtime-wind-down",
+  "brightspace-alert",
+  "bus-timer",
+  "campus-arrival",
+  "campus-leave",
+  "car-connected",
+  "car-disconnected",
+  "charging-confirm",
+  "count-unlocks",
+  "delivery-alert",
+  "discord-mention",
+  "driving-dnd",
+  "driving-dnd-off",
+  "exam-morning",
+  "find-my-phone",
+  "gmail-interview",
+  "gym-mode",
+  "ha-arrive",
+  "headphones-in",
+  "headphones-out",
+  "home-arrival",
+  "hydrate",
+  "leave-home",
+  "leave-the-house",
+  "lecture-mode",
+  "lecture-mode-off",
+  "meeting-start",
+  "morning-briefing",
+  "morning-unplug",
+  "no-doomscroll",
+  "ntfy-low-battery",
+  "plugged-in-at-night",
+  "pomodoro",
+  "quick-note",
+  "quiet-hours-volume",
+  "reading-mode",
+  "restore-after-boot",
+  "skip-track",
+  "stretch-break",
+  "study-session",
+  "sunday-reset",
+  "torch-toggle",
+  "video-mode",
+  "weekday-alarm-backup",
+  "whatsapp-urgent",
+  "wifi-panel"
+ ],
+ "automations": [],
+ "steps": [
+  {
+   "at": "2026-12-07T07:10",
+   "set": {
+    "charging": false
+   },
+   "event": {
+    "type": "charger",
+    "connected": false
+   }
+  },
+  {
+   "at": "2026-12-07T07:25",
+   "set": {},
+   "event": {
+    "type": "headset",
+    "connected": true
+   }
+  },
+  {
+   "at": "2026-12-07T07:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T07:40",
+   "set": {
+    "ssid": null
+   },
+   "event": {
+    "type": "wifi",
+    "ssid": "HOME-WIFI",
+    "connected": false
+   }
+  },
+  {
+   "at": "2026-12-07T08:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T08:05",
+   "set": {},
+   "event": {
+    "type": "bluetooth",
+    "name": "Car",
+    "connected": true
+   }
+  },
+  {
+   "at": "2026-12-07T08:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T08:30",
+   "set": {},
+   "event": {
+    "type": "bluetooth",
+    "name": "Car",
+    "connected": false
+   }
+  },
+  {
+   "at": "2026-12-07T08:35",
+   "set": {},
+   "event": {
+    "type": "headset",
+    "connected": false
+   }
+  },
+  {
+   "at": "2026-12-07T08:40",
+   "set": {
+    "ssid": "eduroam"
+   },
+   "event": {
+    "type": "wifi",
+    "ssid": "eduroam",
+    "connected": true
+   }
+  },
+  {
+   "at": "2026-12-07T08:55",
+   "set": {},
+   "event": {
+    "type": "tile",
+    "slot": 1
+   }
+  },
+  {
+   "at": "2026-12-07T09:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T09:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T10:10",
+   "set": {},
+   "event": {
+    "type": "notification",
+    "package": "com.d2l.brightspace.student.android",
+    "title": "CMPE 223",
+    "text": "Lab 4 posted"
+   }
+  },
+  {
+   "at": "2026-12-07T10:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T11:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T11:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T11:50",
+   "set": {},
+   "event": {
+    "type": "tile",
+    "slot": 2
+   }
+  },
+  {
+   "at": "2026-12-07T12:15",
+   "set": {},
+   "event": {
+    "type": "notification",
+    "package": "com.whatsapp",
+    "title": "Mom",
+    "text": "URGENT call me when you can"
+   }
+  },
+  {
+   "at": "2026-12-07T12:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T12:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T13:00",
+   "set": {
+    "battery": 21
+   },
+   "event": {
+    "type": "battery",
+    "percent": 21
+   }
+  },
+  {
+   "at": "2026-12-07T13:20",
+   "set": {
+    "battery": 19
+   },
+   "event": {
+    "type": "battery",
+    "percent": 19
+   }
+  },
+  {
+   "at": "2026-12-07T13:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T14:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T14:05",
+   "set": {},
+   "event": {
+    "type": "notification",
+    "package": "com.google.android.gm",
+    "title": "Interview invite: Shopify",
+    "text": "Please pick a time"
+   }
+  },
+  {
+   "at": "2026-12-07T14:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T15:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T15:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T16:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T16:30",
+   "set": {
+    "ssid": null
+   },
+   "event": {
+    "type": "wifi",
+    "ssid": "eduroam",
+    "connected": false
+   }
+  },
+  {
+   "at": "2026-12-07T17:00",
+   "set": {},
+   "event": {
+    "type": "time_fired",
+    "automation_id": "assignment-check",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T17:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T17:10",
+   "set": {
+    "ssid": "HOME-WIFI"
+   },
+   "event": {
+    "type": "wifi",
+    "ssid": "HOME-WIFI",
+    "connected": true
+   }
+  },
+  {
+   "at": "2026-12-07T17:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T18:00",
+   "set": {},
+   "event": {
+    "type": "manual",
+    "automation_id": "leave-the-house"
+   }
+  },
+  {
+   "at": "2026-12-07T18:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T18:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T19:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T20:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T20:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T21:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T21:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T21:30",
+   "set": {},
+   "event": {
+    "type": "time_fired",
+    "automation_id": "weekday-alarm-backup",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T22:30",
+   "set": {},
+   "event": {
+    "type": "time_fired",
+    "automation_id": "quiet-hours-volume",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T22:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T23:00",
+   "set": {},
+   "event": {
+    "type": "time_fired",
+    "automation_id": "bedtime-wind-down",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T23:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-07T23:20",
+   "set": {
+    "charging": true
+   },
+   "event": {
+    "type": "charger",
+    "connected": true
+   }
+  },
+  {
+   "at": "2026-12-07T23:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-08T00:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-08T00:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-08T00:40",
+   "set": {},
+   "event": {
+    "type": "screen",
+    "on": true
+   }
+  }
+ ],
+ "trace": [
+  "Mon 07:10 charger(connected=false) -> morning-unplug ran [dnd(mode=off); volume(stream=ring,percent=70); volume(stream=media,percent=50); brightness(mode=auto,percent=50); speak(text=Good morning. It is 07:10 and your battery is at 88 percent.)]",
+  "Mon 07:25 headset(connected=true) -> headphones-in ran [volume(stream=media,percent=40); media(command=play)]",
+  "Mon 07:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Mon 07:40 wifi(ssid=HOME-WIFI,connected=false) -> leave-home ran [notify(title=Got everything?,text=Keys, wallet, student card, charger.)]",
+  "Mon 08:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate skipped (condition time_window not met)",
+  "Mon 08:05 bluetooth(name=Car,connected=true) -> car-connected ran [volume(stream=media,percent=70); open_app(package=com.google.android.apps.maps); notify(title=Drive safe,text=Maps is one tap away.)]",
+  "Mon 08:05 bluetooth(name=Car,connected=true) -> driving-dnd ran [dnd(mode=priority)]",
+  "Mon 08:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Mon 08:30 bluetooth(name=Car,connected=false) -> car-disconnected ran [set_variable(name=parked_at,value=08:30); notify(title=Parked,text=Parked at 08:30.)]",
+  "Mon 08:30 bluetooth(name=Car,connected=false) -> driving-dnd-off ran [dnd(mode=off)]",
+  "Mon 08:35 headset(connected=false) -> headphones-out ran [media(command=pause)]",
+  "Mon 08:40 wifi(ssid=eduroam,connected=true) -> campus-arrival ran [ringer_mode(mode=vibrate); log(message=Arrived on campus at 08:40)]",
+  "Mon 08:55 tile(slot=1) -> lecture-mode ran [ringer_mode(mode=vibrate); dnd(mode=priority); set_timer(seconds=3000,label=Lecture); notify(title=Lecture mode,text=DND on for 50 minutes.)]",
+  "Mon 09:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Mon 09:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Mon 10:10 notification(package=com.d2l.brightspace.student.android,title=CMPE 223,text=Lab 4 posted) -> brightspace-alert ran [vibrate(pattern=double)]",
+  "Mon 10:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break ran [vibrate(pattern=double); notify(title=Stand up,text=Two minutes of stretching.)]",
+  "Mon 11:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Mon 11:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break ran [vibrate(pattern=double); notify(title=Stand up,text=Two minutes of stretching.)]",
+  "Mon 11:50 tile(slot=2) -> lecture-mode-off ran [dnd(mode=off); ringer_mode(mode=normal); notify(title=Lecture mode off,text=Ringer back to normal.)]",
+  "Mon 12:15 notification(package=com.whatsapp,title=Mom,text=URGENT call me when you can) -> whatsapp-urgent ran [vibrate(pattern=long); speak(text=Urgent message: Mom. URGENT call me when you can)]",
+  "Mon 12:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Mon 12:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break ran [vibrate(pattern=double); notify(title=Stand up,text=Two minutes of stretching.)]",
+  "Mon 13:20 battery(percent=19) -> battery-low-20 ran [brightness(mode=manual,percent=25); auto_rotate(enabled=false); notify(title=Battery 19%,text=Dimmed the screen to stretch it.)]",
+  "Mon 13:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break ran [vibrate(pattern=double); notify(title=Stand up,text=Two minutes of stretching.)]",
+  "Mon 14:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Mon 14:05 notification(package=com.google.android.gm,title=Interview invite: Shopify,text=Please pick a time) -> gmail-interview ran [vibrate(pattern=double); clipboard(text=Interview invite: Shopify); notify(title=Interview email,text=Interview invite: Shopify)]",
+  "Mon 14:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break ran [vibrate(pattern=double); notify(title=Stand up,text=Two minutes of stretching.)]",
+  "Mon 15:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Mon 15:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break ran [vibrate(pattern=double); notify(title=Stand up,text=Two minutes of stretching.)]",
+  "Mon 16:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break ran [vibrate(pattern=double); notify(title=Stand up,text=Two minutes of stretching.)]",
+  "Mon 16:30 wifi(ssid=eduroam,connected=false) -> campus-leave ran [ringer_mode(mode=normal)]",
+  "Mon 17:00 time_fired(automation_id=assignment-check,trigger_index=0) -> assignment-check ran [notify(title=Due soon?,text=Check Brightspace and your Samsung Notes to-do list.)]",
+  "Mon 17:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Mon 17:10 wifi(ssid=HOME-WIFI,connected=true) -> ha-arrive ran [webhook(method=POST,url=https://homeassistant.example.com/api/webhook/phone-home,body={\"event\":\"arrived\",\"battery\":\"19\"})]",
+  "Mon 17:10 wifi(ssid=HOME-WIFI,connected=true) -> home-arrival ran [ringer_mode(mode=normal); volume(stream=media,percent=50); log(message=Home at 17:10)]",
+  "Mon 17:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break ran [vibrate(pattern=double); notify(title=Stand up,text=Two minutes of stretching.)]",
+  "Mon 18:00 manual(automation_id=leave-the-house) -> leave-the-house ran [run_automation(id=leave-home); volume(stream=media,percent=40); speak(text=Battery is 19 percent. Have a good one.)]",
+  "Mon 18:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Mon 18:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Mon 19:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Mon 20:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Mon 20:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Mon 21:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate skipped (condition time_window not met)",
+  "Mon 21:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Mon 21:30 time_fired(automation_id=weekday-alarm-backup,trigger_index=0) -> weekday-alarm-backup ran [set_alarm(hour=7,minute=45,label=Backup alarm)]",
+  "Mon 22:30 time_fired(automation_id=quiet-hours-volume,trigger_index=0) -> quiet-hours-volume ran [volume(stream=media,percent=25)]",
+  "Mon 22:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Mon 23:00 time_fired(automation_id=bedtime-wind-down,trigger_index=0) -> bedtime-wind-down ran [brightness(mode=manual,percent=15); dnd(mode=alarms); notify(title=Wind down,text=Phone on the charger, alarm is set for tomorrow.)]",
+  "Mon 23:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate skipped (condition time_window not met)",
+  "Mon 23:20 charger(connected=true) -> charging-confirm ran [vibrate(pattern=short); log(message=Charging started at 23:20, battery 19%)]",
+  "Mon 23:20 charger(connected=true) -> plugged-in-at-night ran [dnd(mode=alarms); volume(stream=media,percent=0); brightness(mode=manual,percent=5); log(message=Sleep mode on at 23:20)]",
+  "Mon 23:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Tue 00:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate skipped (condition time_window not met)",
+  "Tue 00:30 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Tue 00:40 screen(on=true) -> no-doomscroll ran [vibrate(pattern=short); notify(title=It's 00:40,text=Tomorrow-you would like some sleep.)]"
+ ]
+}

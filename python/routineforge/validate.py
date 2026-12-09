@@ -40,6 +40,8 @@ RULES = {
     "W016": "Placeholder is neither built-in nor set by set_variable",
     "W020": "Action opens a screen but a trigger fires in the background; it will appear as a tap-to-open notification",
     "W025": "GET webhook has a body; it will be ignored",
+    "W030": "Another automation in the bundle fires on the same trigger and sets this to a different value",
+    "W031": "Overwritten later in the same run with no wait in between; this action has no effect",
 }
 
 
@@ -123,6 +125,31 @@ def in_window(at: str, start: str, end: str) -> bool:
     return s <= t < e if s < e else (t >= s or t < e)
 
 
+def setting_key(x: dict[str, Any]) -> str | None:
+    """Which phone setting an action writes, or None if it writes none (W030/W031)."""
+    t = x["type"]
+    if t in ("dnd", "ringer_mode", "brightness", "auto_rotate"):
+        return t
+    if t == "volume":
+        return f"volume:{x['stream']}"
+    if t == "flashlight" and x["state"] != "toggle":
+        return "flashlight"
+    return None
+
+
+def setting_value(x: dict[str, Any]) -> str:
+    return json.dumps({k: v for k, v in x.items() if k != "type"}, sort_keys=True)
+
+
+def final_settings(a: dict[str, Any]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for x in a["actions"]:
+        k = setting_key(x)
+        if k:
+            out[k] = setting_value(x)
+    return out
+
+
 def _texts(obj: Any) -> Iterable[str]:
     if isinstance(obj, str):
         yield obj
@@ -176,6 +203,17 @@ def lint(a: dict[str, Any], *, prefix: str = "$", bundle_ids: set[str] | None = 
             for name in PLACEHOLDER_RE.findall(text):
                 if name not in cat.BUILTIN_PLACEHOLDERS and name not in defined_vars:
                     r.issues.append(Issue("W016", ap, f"{RULES['W016']}: {{{name}}}"))
+    last_write: dict[str, int] = {}
+    for i, x in enumerate(actions):
+        if x["type"] == "wait":
+            last_write.clear()
+            continue
+        k = setting_key(x)
+        if k is None:
+            continue
+        if k in last_write:
+            r.issues.append(Issue("W031", f"{p}.actions[{last_write[k]}]", f"{RULES['W031']} ({k})"))
+        last_write[k] = i
     if total_wait > MAX_TOTAL_WAIT_S:
         r.issues.append(Issue("E013", f"{p}.actions", f"{RULES['E013']} ({total_wait} s)"))
 
@@ -221,7 +259,25 @@ def validate(doc: Any) -> Report:
         sub = lint(a, prefix=f"$.automations[{i}]", bundle_ids=set(ids), bundle_vars=bundle_vars)
         report.issues += sub.issues
         report.permissions |= sub.permissions
+    report.issues += conflicts(autos)
     return report
+
+
+def conflicts(autos: list[dict[str, Any]]) -> list[Issue]:
+    """W030: two enabled automations share an identical trigger and write one setting differently."""
+    out = []
+    finals = [final_settings(a) for a in autos]
+    for i, a in enumerate(autos):
+        for j in range(i + 1, len(autos)):
+            b = autos[j]
+            if not (a["enabled"] and b["enabled"]):
+                continue
+            if not any(t == u for t in a["triggers"] for u in b["triggers"]):
+                continue
+            for k in sorted(finals[i].keys() & finals[j].keys()):
+                if finals[i][k] != finals[j][k]:
+                    out.append(Issue("W030", f"$.automations[{j}]", f"{RULES['W030']}: {k} vs {a['id']}"))
+    return out
 
 
 def validate_path(path: Path) -> Report:
