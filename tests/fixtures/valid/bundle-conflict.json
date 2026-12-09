@@ -1,0 +1,75 @@
+{
+  "schema": "routineforge/bundle-v1",
+  "name": "Fight",
+  "automations": [
+    {
+      "schema": "routineforge/v1",
+      "id": "quiet",
+      "name": "Base",
+      "description": "Fixture base.",
+      "enabled": true,
+      "tags": [
+        "test"
+      ],
+      "triggers": [
+        {
+          "type": "charger",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "alarms"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "loud",
+      "name": "Base",
+      "description": "Fixture base.",
+      "enabled": true,
+      "tags": [
+        "test"
+      ],
+      "triggers": [
+        {
+          "type": "charger",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "off"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "agree",
+      "name": "Base",
+      "description": "Fixture base.",
+      "enabled": false,
+      "tags": [
+        "test"
+      ],
+      "triggers": [
+        {
+          "type": "charger",
+          "state": "connected"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "dnd",
+          "mode": "alarms"
+        }
+      ]
+    }
+  ]
+}

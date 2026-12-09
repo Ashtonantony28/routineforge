@@ -1,0 +1,24 @@
+{
+  "schema": "routineforge/v1",
+  "id": "bus-timer",
+  "name": "Bus countdown",
+  "description": "Manual: 7-minute timer for the walk to the bus stop.",
+  "enabled": true,
+  "tags": [
+    "commute"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Bus timer"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "set_timer",
+      "seconds": 420,
+      "label": "Leave for the bus"
+    }
+  ]
+}

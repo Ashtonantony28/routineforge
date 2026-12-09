@@ -1,0 +1,4 @@
+{
+  "payload": "RY6xbsMwDER_JeBspOiasUPRuWsRBLR8cQjIUiBRbgJD_14yRdNN73hP5EY1XLAwHajkppJwzmXGy_pKA8lk8cgV9k68wOjtlybUUOSqkpOF73LTVrDz6t6mSDxGmKylYSDludLhixRV6WhcZJ5RPNtI71f_d-HUOJobeUS04LMl6lYOOU3ie7xuzOEPnm6FnlYu4kv_L_2-ZIOVY3PaJqwScPJhpz485ZRVzndrqmj04EN2m7ndI9zUXZWHdOw_",
+  "json": "{\"schema\":\"routineforge/v1\",\"id\":\"base\",\"name\":\"Base\",\"description\":\"Fixture base.\",\"enabled\":true,\"tags\":[\"test\"],\"triggers\":[{\"type\":\"manual\",\"label\":\"Run\"}],\"conditions\":[],\"actions\":[{\"type\":\"set_variable\",\"name\":\"who\",\"value\":\"{device_name}\"},{\"type\":\"notify\",\"title\":\"Hi {who}\",\"text\":\"{time}\"}]}"
+}

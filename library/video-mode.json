@@ -1,0 +1,33 @@
+{
+  "schema": "routineforge/v1",
+  "id": "video-mode",
+  "name": "Video in landscape",
+  "description": "Manual: auto-rotate on, media 60%, brightness auto.",
+  "enabled": true,
+  "tags": [
+    "media"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Video mode"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "auto_rotate",
+      "enabled": true
+    },
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 60
+    },
+    {
+      "type": "brightness",
+      "mode": "auto",
+      "percent": 50
+    }
+  ]
+}

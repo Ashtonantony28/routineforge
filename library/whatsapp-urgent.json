@@ -1,0 +1,28 @@
+{
+  "schema": "routineforge/v1",
+  "id": "whatsapp-urgent",
+  "name": "Urgent WhatsApp",
+  "description": "A WhatsApp notification containing 'urgent' is read aloud even in vibrate mode.",
+  "enabled": true,
+  "tags": [
+    "notifications"
+  ],
+  "triggers": [
+    {
+      "type": "notification",
+      "package": "com.whatsapp",
+      "text_contains": "urgent"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "vibrate",
+      "pattern": "long"
+    },
+    {
+      "type": "speak",
+      "text": "Urgent message: {notification_title}. {notification_text}"
+    }
+  ]
+}

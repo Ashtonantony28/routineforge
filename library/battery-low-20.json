@@ -1,0 +1,39 @@
+{
+  "schema": "routineforge/v1",
+  "id": "battery-low-20",
+  "name": "Battery at 20%",
+  "description": "Below 20% while not charging: dims the screen and turns off auto-rotate.",
+  "enabled": true,
+  "tags": [
+    "battery"
+  ],
+  "triggers": [
+    {
+      "type": "battery_level",
+      "direction": "below",
+      "percent": 20
+    }
+  ],
+  "conditions": [
+    {
+      "type": "charging",
+      "is": false
+    }
+  ],
+  "actions": [
+    {
+      "type": "brightness",
+      "mode": "manual",
+      "percent": 25
+    },
+    {
+      "type": "auto_rotate",
+      "enabled": false
+    },
+    {
+      "type": "notify",
+      "title": "Battery {battery}%",
+      "text": "Dimmed the screen to stretch it."
+    }
+  ]
+}

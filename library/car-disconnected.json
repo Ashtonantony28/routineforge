@@ -1,0 +1,30 @@
+{
+  "schema": "routineforge/v1",
+  "id": "car-disconnected",
+  "name": "Parked",
+  "description": "When the car disconnects, logs the time so you remember when you parked.",
+  "enabled": true,
+  "tags": [
+    "driving"
+  ],
+  "triggers": [
+    {
+      "type": "bluetooth_device",
+      "name": "Car",
+      "state": "disconnected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "set_variable",
+      "name": "parked_at",
+      "value": "{time}"
+    },
+    {
+      "type": "notify",
+      "title": "Parked",
+      "text": "Parked at {parked_at}."
+    }
+  ]
+}

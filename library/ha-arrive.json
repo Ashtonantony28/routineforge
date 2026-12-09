@@ -1,0 +1,27 @@
+{
+  "schema": "routineforge/v1",
+  "id": "ha-arrive",
+  "name": "Home Assistant: arrived",
+  "description": "Joining home Wi-Fi calls a Home Assistant webhook (replace the URL with yours).",
+  "enabled": true,
+  "tags": [
+    "home",
+    "smart-home"
+  ],
+  "triggers": [
+    {
+      "type": "wifi",
+      "ssid": "HOME-WIFI",
+      "state": "connected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "webhook",
+      "method": "POST",
+      "url": "https://homeassistant.example.com/api/webhook/phone-home",
+      "body": "{\"event\":\"arrived\",\"battery\":\"{battery}\"}"
+    }
+  ]
+}

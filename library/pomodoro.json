@@ -1,0 +1,33 @@
+{
+  "schema": "routineforge/v1",
+  "id": "pomodoro",
+  "name": "Pomodoro 25/5",
+  "description": "Manual: 25 minutes of DND, then a buzz and a 5-minute break timer.",
+  "enabled": true,
+  "tags": [
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Pomodoro"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dnd",
+      "mode": "priority"
+    },
+    {
+      "type": "notify",
+      "title": "Focus",
+      "text": "25 minutes. Phone down."
+    },
+    {
+      "type": "set_timer",
+      "seconds": 1500,
+      "label": "Focus block"
+    }
+  ]
+}

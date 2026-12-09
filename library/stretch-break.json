@@ -1,0 +1,45 @@
+{
+  "schema": "routineforge/v1",
+  "id": "stretch-break",
+  "name": "Stretch break",
+  "description": "Every hour on weekdays 10:00 to 18:00, a buzz to stand up.",
+  "enabled": true,
+  "tags": [
+    "health",
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "interval",
+      "minutes": 60
+    }
+  ],
+  "conditions": [
+    {
+      "type": "time_window",
+      "start": "10:00",
+      "end": "18:00"
+    },
+    {
+      "type": "day_of_week",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "vibrate",
+      "pattern": "double"
+    },
+    {
+      "type": "notify",
+      "title": "Stand up",
+      "text": "Two minutes of stretching."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "routineforge/v1",
+  "id": "campus-leave",
+  "name": "Leave campus",
+  "description": "Leaving eduroam restores the normal ringer.",
+  "enabled": true,
+  "tags": [
+    "school",
+    "location"
+  ],
+  "triggers": [
+    {
+      "type": "wifi",
+      "ssid": "eduroam",
+      "state": "disconnected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "ringer_mode",
+      "mode": "normal"
+    }
+  ]
+}

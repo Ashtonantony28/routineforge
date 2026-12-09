@@ -1,0 +1,34 @@
+{
+  "schema": "routineforge/v1",
+  "id": "quiet-hours-volume",
+  "name": "Quiet-hours volume cap",
+  "description": "At 22:30 every day caps media volume at 25%.",
+  "enabled": true,
+  "tags": [
+    "sleep",
+    "music"
+  ],
+  "triggers": [
+    {
+      "type": "time",
+      "at": "22:30",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ]
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 25
+    }
+  ]
+}

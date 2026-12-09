@@ -1,0 +1,24 @@
+{
+  "schema": "routineforge/v1",
+  "id": "discord-mention",
+  "name": "Discord mention log",
+  "description": "Logs Discord notifications that mention you, for later review.",
+  "enabled": true,
+  "tags": [
+    "notifications"
+  ],
+  "triggers": [
+    {
+      "type": "notification",
+      "package": "com.discord",
+      "text_contains": "mentioned you"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "log",
+      "message": "Discord: {notification_title} - {notification_text}"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "routineforge/v1",
+  "id": "study-session",
+  "name": "Study session",
+  "description": "Manual: DND priority, media at 30% for lo-fi, opens Spotify.",
+  "enabled": true,
+  "tags": [
+    "focus",
+    "music"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Study session"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dnd",
+      "mode": "priority"
+    },
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 30
+    },
+    {
+      "type": "open_app",
+      "package": "com.spotify.music"
+    }
+  ]
+}

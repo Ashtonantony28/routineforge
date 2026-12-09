@@ -1,0 +1,44 @@
+{
+  "schema": "routineforge/v1",
+  "id": "plugged-in-at-night",
+  "name": "Plugged in at night = sleep mode",
+  "description": "Plugging in between 22:00 and 03:00 silences notifications and sets media volume to zero.",
+  "enabled": true,
+  "tags": [
+    "sleep",
+    "charging"
+  ],
+  "triggers": [
+    {
+      "type": "charger",
+      "state": "connected"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "time_window",
+      "start": "22:00",
+      "end": "03:00"
+    }
+  ],
+  "actions": [
+    {
+      "type": "dnd",
+      "mode": "alarms"
+    },
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 0
+    },
+    {
+      "type": "brightness",
+      "mode": "manual",
+      "percent": 5
+    },
+    {
+      "type": "log",
+      "message": "Sleep mode on at {time}"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "routineforge/v1",
+  "id": "charging-confirm",
+  "name": "Charging confirmation",
+  "description": "Short buzz and log entry whenever the charger connects.",
+  "enabled": true,
+  "tags": [
+    "charging"
+  ],
+  "triggers": [
+    {
+      "type": "charger",
+      "state": "connected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "vibrate",
+      "pattern": "short"
+    },
+    {
+      "type": "log",
+      "message": "Charging started at {time}, battery {battery}%"
+    }
+  ]
+}

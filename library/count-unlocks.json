@@ -1,0 +1,30 @@
+{
+  "schema": "routineforge/v1",
+  "id": "count-unlocks",
+  "name": "Count screen-ons",
+  "description": "Keeps a running log line each time the screen turns on during the day.",
+  "enabled": false,
+  "tags": [
+    "focus",
+    "logging"
+  ],
+  "triggers": [
+    {
+      "type": "screen",
+      "state": "on"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "time_window",
+      "start": "08:00",
+      "end": "23:00"
+    }
+  ],
+  "actions": [
+    {
+      "type": "log",
+      "message": "Screen on at {time}"
+    }
+  ]
+}

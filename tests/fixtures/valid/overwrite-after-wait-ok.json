@@ -1,0 +1,33 @@
+{
+  "schema": "routineforge/v1",
+  "id": "base",
+  "name": "Base",
+  "description": "Fixture base.",
+  "enabled": true,
+  "tags": [
+    "test"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Run"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 80
+    },
+    {
+      "type": "wait",
+      "seconds": 60
+    },
+    {
+      "type": "volume",
+      "stream": "media",
+      "percent": 20
+    }
+  ]
+}

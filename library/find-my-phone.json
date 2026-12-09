@@ -1,0 +1,36 @@
+{
+  "schema": "routineforge/v1",
+  "id": "find-my-phone",
+  "name": "Find my phone",
+  "description": "Manual: max ring volume, ringer normal and a long buzz.",
+  "enabled": true,
+  "tags": [
+    "utility"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Find my phone"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "ringer_mode",
+      "mode": "normal"
+    },
+    {
+      "type": "volume",
+      "stream": "ring",
+      "percent": 100
+    },
+    {
+      "type": "vibrate",
+      "pattern": "long"
+    },
+    {
+      "type": "speak",
+      "text": "I am here."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "routineforge/v1",
+  "id": "driving-dnd-off",
+  "name": "Driving focus off",
+  "description": "Car disconnects: DND off.",
+  "enabled": true,
+  "tags": [
+    "driving",
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "bluetooth_device",
+      "name": "Car",
+      "state": "disconnected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dnd",
+      "mode": "off"
+    }
+  ]
+}

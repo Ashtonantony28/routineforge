@@ -1,0 +1,23 @@
+{
+  "schema": "routineforge/v1",
+  "id": "skip-track",
+  "name": "Skip track",
+  "description": "Manual shortcut that skips to the next song.",
+  "enabled": true,
+  "tags": [
+    "music"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Next song"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "media",
+      "command": "next"
+    }
+  ]
+}

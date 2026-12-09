@@ -1,0 +1,25 @@
+{
+  "schema": "routineforge/v1",
+  "id": "driving-dnd",
+  "name": "Driving focus",
+  "description": "While the car is connected, DND priority so only favourites ring through.",
+  "enabled": true,
+  "tags": [
+    "driving",
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "bluetooth_device",
+      "name": "Car",
+      "state": "connected"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "dnd",
+      "mode": "priority"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "routineforge/bundle-v1",
+  "name": "Two",
+  "automations": [
+    {
+      "schema": "routineforge/v1",
+      "id": "one",
+      "name": "Base",
+      "description": "Fixture base.",
+      "enabled": true,
+      "tags": [
+        "test"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Run"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "set_variable",
+          "name": "flag",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "schema": "routineforge/v1",
+      "id": "two",
+      "name": "Base",
+      "description": "Fixture base.",
+      "enabled": true,
+      "tags": [
+        "test"
+      ],
+      "triggers": [
+        {
+          "type": "manual",
+          "label": "Run"
+        }
+      ],
+      "conditions": [],
+      "actions": [
+        {
+          "type": "run_automation",
+          "id": "one"
+        },
+        {
+          "type": "log",
+          "message": "{flag}"
+        }
+      ]
+    }
+  ]
+}

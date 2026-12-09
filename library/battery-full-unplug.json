@@ -1,0 +1,35 @@
+{
+  "schema": "routineforge/v1",
+  "id": "battery-full-unplug",
+  "name": "Unplug at 85%",
+  "description": "Charging past 85% reminds you to unplug to protect battery health.",
+  "enabled": true,
+  "tags": [
+    "battery",
+    "charging"
+  ],
+  "triggers": [
+    {
+      "type": "battery_level",
+      "direction": "above",
+      "percent": 85
+    }
+  ],
+  "conditions": [
+    {
+      "type": "charging",
+      "is": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "notify",
+      "title": "Battery at {battery}%",
+      "text": "Unplug to keep the battery healthy."
+    },
+    {
+      "type": "vibrate",
+      "pattern": "long"
+    }
+  ]
+}

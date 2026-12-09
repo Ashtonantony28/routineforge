@@ -1,0 +1,85 @@
+{
+  "valid/minimal.json": [],
+  "valid/window-wraps-midnight.json": [],
+  "valid/variables.json": [],
+  "valid/warn-ui-from-background.json": [
+    "W020"
+  ],
+  "valid/warn-unknown-placeholder.json": [
+    "W016"
+  ],
+  "valid/warn-get-body.json": [
+    "W025"
+  ],
+  "valid/bundle-two.json": [],
+  "valid/bundle-missing-target.json": [
+    "W012"
+  ],
+  "valid/warn-overwritten.json": [
+    "W031"
+  ],
+  "valid/overwrite-after-wait-ok.json": [],
+  "valid/bundle-conflict.json": [
+    "W030"
+  ],
+  "invalid/wrong-schema-id.json": [
+    "E001"
+  ],
+  "invalid/unknown-action.json": [
+    "E001"
+  ],
+  "invalid/missing-field.json": [
+    "E001"
+  ],
+  "invalid/extra-field.json": [
+    "E001"
+  ],
+  "invalid/bad-time.json": [
+    "E001"
+  ],
+  "invalid/interval-too-short.json": [
+    "E001"
+  ],
+  "invalid/volume-out-of-range.json": [
+    "E001"
+  ],
+  "invalid/http-webhook.json": [
+    "E001"
+  ],
+  "invalid/no-triggers.json": [
+    "E001"
+  ],
+  "invalid/bad-id.json": [
+    "E001"
+  ],
+  "invalid/empty-window.json": [
+    "E011"
+  ],
+  "invalid/self-call.json": [
+    "E012"
+  ],
+  "invalid/too-much-waiting.json": [
+    "E013"
+  ],
+  "invalid/open-app-empty.json": [
+    "E014"
+  ],
+  "invalid/listen-to-self.json": [
+    "E015"
+  ],
+  "invalid/charger-contradiction.json": [
+    "E021"
+  ],
+  "invalid/days-never-overlap.json": [
+    "E022"
+  ],
+  "invalid/time-outside-window.json": [
+    "E023"
+  ],
+  "invalid/shadow-builtin.json": [
+    "E026"
+  ],
+  "invalid/bundle-duplicate-id.json": [
+    "E010"
+  ]
+}

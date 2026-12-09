@@ -1,0 +1,25 @@
+{
+  "schema": "routineforge/v1",
+  "id": "base",
+  "name": "Base",
+  "description": "Fixture base.",
+  "enabled": true,
+  "tags": [
+    "test"
+  ],
+  "triggers": [
+    {
+      "type": "notification",
+      "package": "io.routineforge",
+      "text_contains": ""
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "notify",
+      "title": "Hi",
+      "text": "Battery {battery}%"
+    }
+  ]
+}

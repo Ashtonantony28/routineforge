@@ -1,0 +1,32 @@
+{
+  "schema": "routineforge/v1",
+  "id": "reading-mode",
+  "name": "Reading mode",
+  "description": "Manual: low brightness, auto-rotate off, DND priority.",
+  "enabled": true,
+  "tags": [
+    "focus"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Reading mode"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "brightness",
+      "mode": "manual",
+      "percent": 30
+    },
+    {
+      "type": "auto_rotate",
+      "enabled": false
+    },
+    {
+      "type": "dnd",
+      "mode": "priority"
+    }
+  ]
+}

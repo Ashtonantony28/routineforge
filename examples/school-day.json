@@ -1,0 +1,181 @@
+{
+ "description": "A Monday on campus with the whole starter library installed.",
+ "start": "2026-12-07T06:30",
+ "state": {
+  "battery": 88,
+  "charging": true,
+  "ringer": "normal",
+  "ssid": "HOME-WIFI"
+ },
+ "steps": [
+  {
+   "at": "07:10",
+   "set": {
+    "charging": false
+   },
+   "event": {
+    "type": "charger",
+    "connected": false
+   }
+  },
+  {
+   "at": "07:25",
+   "event": {
+    "type": "headset",
+    "connected": true
+   }
+  },
+  {
+   "at": "07:40",
+   "set": {
+    "ssid": null
+   },
+   "event": {
+    "type": "wifi",
+    "ssid": "HOME-WIFI",
+    "connected": false
+   }
+  },
+  {
+   "at": "08:05",
+   "event": {
+    "type": "bluetooth",
+    "name": "Car",
+    "connected": true
+   }
+  },
+  {
+   "at": "08:30",
+   "event": {
+    "type": "bluetooth",
+    "name": "Car",
+    "connected": false
+   }
+  },
+  {
+   "at": "08:35",
+   "event": {
+    "type": "headset",
+    "connected": false
+   }
+  },
+  {
+   "at": "08:40",
+   "set": {
+    "ssid": "eduroam"
+   },
+   "event": {
+    "type": "wifi",
+    "ssid": "eduroam",
+    "connected": true
+   }
+  },
+  {
+   "at": "08:55",
+   "event": {
+    "type": "tile",
+    "slot": 1
+   }
+  },
+  {
+   "at": "10:10",
+   "event": {
+    "type": "notification",
+    "package": "com.d2l.brightspace.student.android",
+    "title": "CMPE 223",
+    "text": "Lab 4 posted"
+   }
+  },
+  {
+   "at": "11:50",
+   "event": {
+    "type": "tile",
+    "slot": 2
+   }
+  },
+  {
+   "at": "12:15",
+   "event": {
+    "type": "notification",
+    "package": "com.whatsapp",
+    "title": "Mom",
+    "text": "URGENT call me when you can"
+   }
+  },
+  {
+   "at": "13:00",
+   "set": {
+    "battery": 21
+   },
+   "event": {
+    "type": "battery",
+    "percent": 21
+   }
+  },
+  {
+   "at": "13:20",
+   "set": {
+    "battery": 19
+   },
+   "event": {
+    "type": "battery",
+    "percent": 19
+   }
+  },
+  {
+   "at": "14:05",
+   "event": {
+    "type": "notification",
+    "package": "com.google.android.gm",
+    "title": "Interview invite: Shopify",
+    "text": "Please pick a time"
+   }
+  },
+  {
+   "at": "16:30",
+   "set": {
+    "ssid": null
+   },
+   "event": {
+    "type": "wifi",
+    "ssid": "eduroam",
+    "connected": false
+   }
+  },
+  {
+   "at": "17:10",
+   "set": {
+    "ssid": "HOME-WIFI"
+   },
+   "event": {
+    "type": "wifi",
+    "ssid": "HOME-WIFI",
+    "connected": true
+   }
+  },
+  {
+   "at": "18:00",
+   "event": {
+    "type": "manual",
+    "automation_id": "leave-the-house"
+   }
+  },
+  {
+   "at": "23:20",
+   "set": {
+    "charging": true
+   },
+   "event": {
+    "type": "charger",
+    "connected": true
+   }
+  },
+  {
+   "at": "d1 00:40",
+   "event": {
+    "type": "screen",
+    "on": true
+   }
+  }
+ ]
+}

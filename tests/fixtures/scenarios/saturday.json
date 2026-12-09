@@ -1,0 +1,384 @@
+{
+ "description": "A weekend: no school triggers, gym tile, late charge.",
+ "start": "2026-12-12T09:00",
+ "state": {
+  "battery": 55,
+  "charging": false,
+  "ssid": "HOME-WIFI"
+ },
+ "library": [
+  "assignment-check",
+  "battery-critical-10",
+  "battery-full-unplug",
+  "battery-low-20",
+  "bedtime-wind-down",
+  "brightspace-alert",
+  "bus-timer",
+  "campus-arrival",
+  "campus-leave",
+  "car-connected",
+  "car-disconnected",
+  "charging-confirm",
+  "count-unlocks",
+  "delivery-alert",
+  "discord-mention",
+  "driving-dnd",
+  "driving-dnd-off",
+  "exam-morning",
+  "find-my-phone",
+  "gmail-interview",
+  "gym-mode",
+  "ha-arrive",
+  "headphones-in",
+  "headphones-out",
+  "home-arrival",
+  "hydrate",
+  "leave-home",
+  "leave-the-house",
+  "lecture-mode",
+  "lecture-mode-off",
+  "meeting-start",
+  "morning-briefing",
+  "morning-unplug",
+  "no-doomscroll",
+  "ntfy-low-battery",
+  "plugged-in-at-night",
+  "pomodoro",
+  "quick-note",
+  "quiet-hours-volume",
+  "reading-mode",
+  "restore-after-boot",
+  "skip-track",
+  "stretch-break",
+  "study-session",
+  "sunday-reset",
+  "torch-toggle",
+  "video-mode",
+  "weekday-alarm-backup",
+  "whatsapp-urgent",
+  "wifi-panel"
+ ],
+ "automations": [],
+ "steps": [
+  {
+   "at": "2026-12-12T10:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T10:00",
+   "set": {},
+   "event": {
+    "type": "tile",
+    "slot": 3
+   }
+  },
+  {
+   "at": "2026-12-12T10:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T11:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T11:30",
+   "set": {},
+   "event": {
+    "type": "headset",
+    "connected": true
+   }
+  },
+  {
+   "at": "2026-12-12T11:31",
+   "set": {},
+   "event": {
+    "type": "manual",
+    "automation_id": "skip-track"
+   }
+  },
+  {
+   "at": "2026-12-12T12:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T12:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T13:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T13:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T14:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T15:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T15:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T15:00",
+   "set": {},
+   "event": {
+    "type": "notification",
+    "package": "com.amazon.mShop.android.shopping",
+    "title": "Delivered",
+    "text": "Your package was delivered"
+   }
+  },
+  {
+   "at": "2026-12-12T16:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T16:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T17:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T18:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T18:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T19:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T19:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T20:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T20:00",
+   "set": {
+    "battery": 9
+   },
+   "event": {
+    "type": "battery",
+    "percent": 9
+   }
+  },
+  {
+   "at": "2026-12-12T20:01",
+   "set": {
+    "battery": 8
+   },
+   "event": {
+    "type": "battery",
+    "percent": 8
+   }
+  },
+  {
+   "at": "2026-12-12T21:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T21:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T22:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T22:30",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "hydrate",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T22:30",
+   "set": {},
+   "event": {
+    "type": "time_fired",
+    "automation_id": "quiet-hours-volume",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T22:45",
+   "set": {
+    "charging": true
+   },
+   "event": {
+    "type": "charger",
+    "connected": true
+   }
+  },
+  {
+   "at": "2026-12-12T23:00",
+   "set": {},
+   "event": {
+    "type": "interval_fired",
+    "automation_id": "stretch-break",
+    "trigger_index": 0
+   }
+  },
+  {
+   "at": "2026-12-12T23:59",
+   "set": {},
+   "event": {
+    "type": "boot"
+   }
+  }
+ ],
+ "trace": [
+  "Sat 10:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition day_of_week not met)",
+  "Sat 10:00 tile(slot=3) -> gym-mode ran [volume(stream=media,percent=80); ringer_mode(mode=vibrate); open_app(package=com.spotify.music)]",
+  "Sat 10:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Sat 11:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition day_of_week not met)",
+  "Sat 11:30 headset(connected=true) -> headphones-in ran [volume(stream=media,percent=40); media(command=play)]",
+  "Sat 11:31 manual(automation_id=skip-track) -> skip-track ran [media(command=next)]",
+  "Sat 12:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Sat 12:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition day_of_week not met)",
+  "Sat 13:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition day_of_week not met)",
+  "Sat 13:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Sat 14:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition day_of_week not met)",
+  "Sat 15:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Sat 15:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition day_of_week not met)",
+  "Sat 15:00 notification(package=com.amazon.mShop.android.shopping,title=Delivered,text=Your package was delivered) -> delivery-alert ran [speak(text=Heads up, a package was delivered.)]",
+  "Sat 16:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition day_of_week not met)",
+  "Sat 16:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Sat 17:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition day_of_week not met)",
+  "Sat 18:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Sat 18:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Sat 19:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Sat 19:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate ran [notify(title=Water,text=Have a glass of water.)]",
+  "Sat 20:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Sat 21:00 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate skipped (condition time_window not met)",
+  "Sat 21:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Sat 22:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Sat 22:30 interval_fired(automation_id=hydrate,trigger_index=0) -> hydrate skipped (condition time_window not met)",
+  "Sat 22:30 time_fired(automation_id=quiet-hours-volume,trigger_index=0) -> quiet-hours-volume ran [volume(stream=media,percent=25)]",
+  "Sat 22:45 charger(connected=true) -> charging-confirm ran [vibrate(pattern=short); log(message=Charging started at 22:45, battery 8%)]",
+  "Sat 22:45 charger(connected=true) -> plugged-in-at-night ran [dnd(mode=alarms); volume(stream=media,percent=0); brightness(mode=manual,percent=5); log(message=Sleep mode on at 22:45)]",
+  "Sat 23:00 interval_fired(automation_id=stretch-break,trigger_index=0) -> stretch-break skipped (condition time_window not met)",
+  "Sat 23:59 boot() -> restore-after-boot ran [ringer_mode(mode=normal); brightness(mode=auto,percent=50); notify(title=RoutineForge,text=Running again after restart.)]"
+ ]
+}

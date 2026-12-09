@@ -1,0 +1,36 @@
+{
+  "schema": "routineforge/v1",
+  "id": "base",
+  "name": "Base",
+  "description": "Fixture base.",
+  "enabled": true,
+  "tags": [
+    "test"
+  ],
+  "triggers": [
+    {
+      "type": "time",
+      "at": "23:00",
+      "days": [
+        "mon",
+        "tue"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "type": "day_of_week",
+      "days": [
+        "sat",
+        "sun"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "notify",
+      "title": "Hi",
+      "text": "Battery {battery}%"
+    }
+  ]
+}

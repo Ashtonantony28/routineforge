@@ -1,0 +1,23 @@
+{
+  "schema": "routineforge/v1",
+  "id": "quick-note",
+  "name": "Quick note",
+  "description": "Manual: opens Samsung Notes.",
+  "enabled": true,
+  "tags": [
+    "utility"
+  ],
+  "triggers": [
+    {
+      "type": "manual",
+      "label": "Quick note"
+    }
+  ],
+  "conditions": [],
+  "actions": [
+    {
+      "type": "open_app",
+      "package": "com.samsung.android.app.notes"
+    }
+  ]
+}
